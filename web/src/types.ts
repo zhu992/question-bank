@@ -6,6 +6,8 @@ export interface QuestionOption {
   key: string
   /** 选项内容 */
   text: string
+  /** 选项配图（相对 public 的路径，如 img/xxx/q65-opt-A.png），图形推理题常用 */
+  image?: string
 }
 
 /** 材料里的数据表格（资料分析常用） */
@@ -24,6 +26,8 @@ export interface SubQuestion {
   id: string
   /** 小问题干；需要换行时直接写 \n，页面会保留换行 */
   stem: string
+  /** 题干配图（相对 public 的路径） */
+  stemImages?: string[]
   options: QuestionOption[]
   /** 正确答案标号数组：单选长度为 1（如 ['B']），多选可为多个（如 ['A','C']） */
   answer: string[]
@@ -49,8 +53,12 @@ export interface Question {
   type: QuestionType
   /** 独立题题干（材料题可省略） */
   stem?: string
+  /** 题干配图（相对 public 的路径，如 img/xxx/q65-1.png） */
+  stemImages?: string[]
   /** 材料（资料分析给定资料等），没有则省略 */
   material?: string
+  /** 材料配图（资料分析的材料表格常以图片给出） */
+  materialImages?: string[]
   /** 材料里的数据表格（可选），与 material 一起显示在左栏 */
   table?: DataTable
   /** 独立题选项（材料题可省略） */

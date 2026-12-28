@@ -903,3 +903,61 @@ a {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ---------- 题目配图（数量关系公式、图形推理、资料分析材料图） ---------- */
+
+.q__figs {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0 4px;
+}
+
+.q__figs img {
+  max-width: 100%;
+  height: auto;
+  max-height: 300px;
+}
+
+.q__figs--material {
+  align-items: stretch;
+}
+
+.q__figs--material img {
+  max-height: none;
+  width: 100%;
+}
+
+/* 图形推理：四个选项都是图，排成一行 */
+.q__options--fig {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px 18px;
+  margin-top: 16px;
+}
+
+.q__options--fig .option {
+  align-items: flex-start;
+  gap: 8px;
+  padding: 6px 0;
+}
+
+.option__fig {
+  display: block;
+  flex: 1;
+  min-width: 0;
+}
+
+.option__fig img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  max-height: 150px;
+}
+
+@media (max-width: 640px) {
+  .q__options--fig {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

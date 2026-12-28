@@ -2,6 +2,7 @@ import './style.css'
 import type { DataTable, Paper, Question, QuestionOption, QuestionType, SubQuestion } from './types'
 import { getPaper, kinds, papers, questionCountOf, subjects, totalQuestionCount } from './data/index'
 
+const BASE = import.meta.env.BASE_URL
 const HASH_PREFIX = '#/paper/'
 const GITHUB_URL = 'https://github.com/zhu992/question-bank'
 const FAV_KEY = 'qb:favorites'
@@ -136,16 +137,29 @@ function renderAnswerHint(hintId: string, answer: string[], analysis?: string): 
 
 function renderOptions(options: QuestionOption[]): string {
   if (options.length === 0) return ''
+  const hasFigure = options.some((option) => !!option.image)
   const items = options
-    .map(
-      (option) => `
+    .map((option) => {
+      const body = option.image
+        ? `<span class="option__fig"><img src="${BASE}${escapeHtml(option.image)}" alt="选项 ${escapeHtml(option.key)}" loading="lazy"></span>`
+        : `<span class="option__text">${escapeHtml(option.text)}</span>`
+      return `
         <li class="option">
           <span class="option__key">${escapeHtml(option.key)}</span>
-          <span class="option__text">${escapeHtml(option.text)}</span>
-        </li>`,
-    )
+          ${body}
+        </li>`
+    })
     .join('')
-  return `<ul class="q__options">${items}</ul>`
+  return `<ul class="q__options${hasFigure ? ' q__options--fig' : ''}">${items}</ul>`
+}
+
+/** 题目 / 材料配图：路径相对 public，拼上 vite base 才能在子路径下正常加载 */
+function renderFigure(images: string[] | undefined, variant = ''): string {
+  if (!images || images.length === 0) return ''
+  const list = images
+    .map((src) => `<img src="${BASE}${escapeHtml(src)}" alt="题目配图" loading="lazy">`)
+    .join('')
+  return `<div class="q__figs${variant ? ' ' + variant : ''}">${list}</div>`
 }
 
 /* ---------- 渲染：独立题 ---------- */
@@ -183,7 +197,9 @@ function renderQuestion(question: Question, no: number, paperId: string): string
         </div>
       </div>
       ${material}
+      ${renderFigure(question.materialImages, 'q__figs--material')}
       <p class="q__stem">${escapeHtml(question.stem ?? '')}</p>
+      ${renderFigure(question.stemImages)}
       ${renderOptions(question.options ?? [])}
     </article>`
 }
@@ -241,6 +257,7 @@ function renderSub(
         </div>
       </div>
       <p class="q__stem">${escapeHtml(sub.stem)}</p>
+      ${renderFigure(sub.stemImages)}
       ${renderOptions(sub.options)}
     </div>`
 }
@@ -277,6 +294,7 @@ function renderGroup(question: Question, startNo: number, paperId: string): stri
         <div class="group-material">
           <span class="q__pill q__pill--material">材料</span>
           ${materialHtml}
+          ${renderFigure(question.materialImages, 'q__figs--material')}
           ${tableHtml}
         </div>
         <div class="group-questions">
