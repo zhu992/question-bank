@@ -34,7 +34,12 @@ export function papersOf(subjectId: string, kind: PaperKind): Paper[] {
   return papers.filter((paper) => paper.subject === subjectId && paper.kind === kind)
 }
 
+/** 试卷的实际题目数：材料题按小问数量计算 */
+export function questionCountOf(paper: Paper): number {
+  return paper.questions.reduce((sum, question) => sum + (question.subs?.length ?? 1), 0)
+}
+
 export const totalQuestionCount = papers.reduce(
-  (sum, paper) => sum + paper.questions.length,
+  (sum, paper) => sum + questionCountOf(paper),
   0,
 )

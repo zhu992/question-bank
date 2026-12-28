@@ -8,18 +8,46 @@ export interface QuestionOption {
   text: string
 }
 
+/** 材料题下的小问：一个材料可以挂多问，每问各有自己的答案与解析 */
+export interface SubQuestion {
+  /** 全局唯一 ID，建议：试卷id-大题号-小题号，如 xingce-real-demo-q6-1 */
+  id: string
+  /** 小问题干；需要换行时直接写 \n，页面会保留换行 */
+  stem: string
+  options: QuestionOption[]
+  /** 正确答案标号数组：单选长度为 1（如 ['B']），多选可为多个（如 ['A','C']） */
+  answer: string[]
+  /** 答案解析（可选，悬停/点击该问的 ? 时一并展示） */
+  analysis?: string
+  /** 知识点，如「资料分析 · 基期量计算」 */
+  knowledgePoint?: string
+  /** 难度：1 简单 / 2 中等 / 3 较难 */
+  difficulty?: 1 | 2 | 3
+}
+
+/**
+ * 一道题 / 一个大题。
+ *
+ * 两种写法：
+ * 1. 独立题：填 stem + options + answer。
+ * 2. 材料题：填 material + subs（多个小问），此时 stem/options/answer 可省略，
+ *    页面会渲染成「一段材料 + 若干小问」，每个小问单独有 ? 查看答案与解析。
+ */
 export interface Question {
   /** 全局唯一 ID，建议：试卷id-题号，如 demo-real-01-q1 */
   id: string
   type: QuestionType
-  /** 题干；需要换行时直接写 \n，页面会保留换行 */
-  stem: string
+  /** 独立题题干（材料题可省略） */
+  stem?: string
   /** 材料（资料分析给定资料等），没有则省略 */
   material?: string
-  options: QuestionOption[]
-  /** 正确答案标号数组：单选长度为 1（如 ['B']），多选可为多个（如 ['A','C']） */
-  answer: string[]
-  /** 答案解析（可选，悬停答案浮层中一并展示） */
+  /** 独立题选项（材料题可省略） */
+  options?: QuestionOption[]
+  /** 独立题答案（材料题可省略） */
+  answer?: string[]
+  /** 材料题的小问列表 */
+  subs?: SubQuestion[]
+  /** 解析（独立题使用；材料题的解析写在小问里） */
   analysis?: string
   /** 知识点，如「资料分析 · 基期量计算」 */
   knowledgePoint?: string

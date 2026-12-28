@@ -1,9 +1,10 @@
 import './style.css'
-import type { Paper, Question, QuestionType } from './types'
-import { getPaper, kinds, papers, subjects, totalQuestionCount } from './data/index'
+import type { Paper, Question, QuestionOption, QuestionType, SubQuestion } from './types'
+import { getPaper, kinds, papers, questionCountOf, subjects, totalQuestionCount } from './data/index'
 
 const HASH_PREFIX = '#/paper/'
 const GITHUB_URL = 'https://github.com/zhu992/question-bank'
+const FAV_KEY = 'qb:favorites'
 
 const TYPE_LABEL: Record<QuestionType, string> = {
   single: '单选题',
@@ -11,10 +12,12 @@ const TYPE_LABEL: Record<QuestionType, string> = {
   judge: '判断题',
 }
 
-const DIFFICULTY_LABEL: Record<1 | 2 | 3, string> = {
-  1: '简单',
-  2: '中等',
-  3: '较难',
+/** 图标：线性 15px，颜色跟随文字 */
+const ICON = {
+  star: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.7l2.55 5.2 5.7.82-4.13 4 .98 5.68L12 16.72l-5.1 2.68.98-5.68-4.13-4 5.7-.82z"/></svg>',
+  starOn: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.7l2.55 5.2 5.7.82-4.13 4 .98 5.68L12 16.72l-5.1 2.68.98-5.68-4.13-4 5.7-.82z"/></svg>',
+  copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.2"/><path d="M15 5.5A1.5 1.5 0 0 0 13.5 4H6.2A2.2 2.2 0 0 0 4 6.2v7.3A1.5 1.5 0 0 0 5.5 15"/></svg>',
+  help: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.3"/><path d="M9.7 9.5a2.35 2.35 0 1 1 3.3 2.15c-.72.35-1.1.82-1.1 1.6v.2"/><circle cx="12" cy="16.5" r="0.85" fill="currentColor" stroke="none"/></svg>',
 }
 
 /** 全部按纯文本渲染，避免题干中的 <、& 等字符破坏页面结构 */
@@ -27,6 +30,11 @@ function escapeHtml(value: string): string {
     .replace(/'/g, '&#39;')
 }
 
+/** DOM id 只允许安全字符，避免 data 里的特殊字符破坏属性 */
+function domId(value: string): string {
+  return value.replace(/[^a-zA-Z0-9_-]/g, '-')
+}
+
 function readHashId(): string | null {
   const hash = window.location.hash
   if (!hash.startsWith(HASH_PREFIX)) return null
@@ -34,69 +42,186 @@ function readHashId(): string | null {
   return getPaper(id) ? id : null
 }
 
-function renderQuestion(question: Question, index: number): string {
-  const hintId = `answer-${question.id}`
-  const answerText = question.answer.join('、')
+/* ---------- 收藏（localStorage） ---------- */
 
-  const knowledge = question.knowledgePoint
-    ? `<span class="tag tag--kp">${escapeHtml(question.knowledgePoint)}</span>`
+function loadFavorites(): Set<string> {
+  try {
+    const raw = window.localStorage.getItem(FAV_KEY)
+    if (!raw) return new Set()
+    const parsed: unknown = JSON.parse(raw)
+    if (!Array.isArray(parsed)) return new Set()
+    return new Set(parsed.filter((item): item is string => typeof item === 'string'))
+  } catch {
+    return new Set()
+  }
+}
+
+function saveFavorites(set: Set<string>): void {
+  try {
+    window.localStorage.setItem(FAV_KEY, JSON.stringify([...set]))
+  } catch {
+    // 隐私模式下写入失败时静默降级，不影响浏览
+  }
+}
+
+let favorites = loadFavorites()
+
+function favKey(paperId: string, questionId: string): string {
+  return `${paperId}:${questionId}`
+}
+
+/* ---------- 小提示 ---------- */
+
+function toast(message: string): void {
+  const node = document.createElement('div')
+  node.className = 'toast'
+  node.textContent = message
+  document.body.append(node)
+  window.requestAnimationFrame(() => node.classList.add('is-show'))
+  window.setTimeout(() => {
+    node.classList.remove('is-show')
+    window.setTimeout(() => node.remove(), 220)
+  }, 1500)
+}
+
+/* ---------- 渲染片段 ---------- */
+
+/** 每个小问 / 独立题各自的答案浮层：鼠标悬停、键盘聚焦、点击都能展开 */
+function renderAnswerHint(hintId: string, answer: string[], analysis?: string): string {
+  const answerText = answer.length > 0 ? answer.join('、') : '暂无'
+  const analysisHtml = analysis
+    ? `<span class="answer-pop__analysis">${escapeHtml(analysis)}</span>`
     : ''
+  return `
+    <div class="answer-hint">
+      <button
+        type="button"
+        class="icon-btn icon-btn--answer"
+        data-answer
+        aria-label="查看答案与解析"
+        aria-expanded="false"
+        aria-describedby="${hintId}"
+        title="答案与解析"
+      >${ICON.help}</button>
+      <span role="tooltip" id="${hintId}" class="answer-pop">
+        <span class="answer-pop__label">参考答案</span>
+        <span class="answer-pop__answer">${escapeHtml(answerText)}</span>
+        ${analysisHtml}
+      </span>
+    </div>`
+}
 
-  const difficulty = question.difficulty
-    ? `<span class="tag tag--diff diff-${question.difficulty}">${DIFFICULTY_LABEL[question.difficulty]}</span>`
-    : ''
-
-  const material = question.material
-    ? `<div class="q-material">
-        <span class="q-material__tag">材料</span>
-        <p>${escapeHtml(question.material)}</p>
-      </div>`
-    : ''
-
-  const analysis = question.analysis
-    ? `<span class="answer-pop__divider" aria-hidden="true"></span>
-       <span class="answer-pop__analysis">${escapeHtml(question.analysis)}</span>`
-    : ''
-
-  const options = question.options
+function renderOptions(options: QuestionOption[]): string {
+  if (options.length === 0) return ''
+  const items = options
     .map(
       (option) => `
-        <li class="q-option">
-          <span class="q-option__key">${escapeHtml(option.key)}</span>
-          <span class="q-option__text">${escapeHtml(option.text)}</span>
+        <li class="option">
+          <span class="option__key">${escapeHtml(option.key)}</span>
+          <span class="option__text">${escapeHtml(option.text)}</span>
         </li>`,
     )
     .join('')
+  return `<ul class="q__options">${items}</ul>`
+}
+
+/* ---------- 渲染：独立题 ---------- */
+
+function renderQuestion(question: Question, no: number, paperId: string): string {
+  const isFav = favorites.has(favKey(paperId, question.id))
+  const hintId = `answer-${domId(question.id)}`
+
+  const material = question.material
+    ? `<div class="q__material">${escapeHtml(question.material)}</div>`
+    : ''
 
   return `
-    <article class="q-card" id="${escapeHtml(question.id)}">
-      <header class="q-card__head">
-        <div class="q-card__tags">
-          <span class="q-no">${index + 1}</span>
-          <span class="tag tag--type">${TYPE_LABEL[question.type]}</span>
-          ${knowledge}
-          ${difficulty}
-        </div>
-        <div class="answer-hint">
-          <span class="answer-hint__label">悬停看答案</span>
+    <article class="q" id="${domId(question.id)}">
+      <div class="q__head">
+        <span class="q__no">${no}.</span>
+        <span class="q__pill">${TYPE_LABEL[question.type]}</span>
+        <div class="q__actions">
           <button
             type="button"
-            class="answer-hint__btn"
-            aria-label="查看答案与解析"
-            aria-describedby="${hintId}"
-          >?</button>
-          <span role="tooltip" id="${hintId}" class="answer-pop">
-            <span class="answer-pop__label">参考答案</span>
-            <span class="answer-pop__answer">${escapeHtml(answerText)}</span>
-            ${analysis}
-          </span>
+            class="icon-btn${isFav ? ' is-on' : ''}"
+            data-fav="${escapeHtml(paperId)}|${escapeHtml(question.id)}"
+            aria-pressed="${isFav}"
+            title="${isFav ? '取消收藏' : '收藏此题'}"
+            aria-label="${isFav ? '取消收藏' : '收藏此题'}"
+          >${isFav ? ICON.starOn : ICON.star}</button>
+          <button
+            type="button"
+            class="icon-btn"
+            data-copy="${escapeHtml(paperId)}|${escapeHtml(question.id)}"
+            title="复制题干"
+            aria-label="复制题干"
+          >${ICON.copy}</button>
+          ${renderAnswerHint(hintId, question.answer ?? [], question.analysis)}
         </div>
-      </header>
+      </div>
       ${material}
-      <p class="q-stem">${escapeHtml(question.stem)}</p>
-      <ul class="q-options">${options}</ul>
+      <p class="q__stem">${escapeHtml(question.stem ?? '')}</p>
+      ${renderOptions(question.options ?? [])}
     </article>`
 }
+
+/* ---------- 渲染：材料题（材料 + 多个小问） ---------- */
+
+function renderSub(sub: SubQuestion, no: number, type: QuestionType, paperId: string): string {
+  const hintId = `answer-${domId(sub.id)}`
+  const key = favKey(paperId, sub.id)
+  const isFav = favorites.has(key)
+
+  return `
+    <div class="sub" id="${domId(sub.id)}">
+      <div class="sub__head">
+        <span class="q__no">${no}.</span>
+        <span class="q__pill">${TYPE_LABEL[type]}</span>
+        <div class="q__actions">
+          <button
+            type="button"
+            class="icon-btn${isFav ? ' is-on' : ''}"
+            data-fav="${escapeHtml(paperId)}|${escapeHtml(sub.id)}"
+            aria-pressed="${isFav}"
+            title="${isFav ? '取消收藏' : '收藏本问'}"
+            aria-label="${isFav ? '取消收藏' : '收藏本问'}"
+          >${isFav ? ICON.starOn : ICON.star}</button>
+          ${renderAnswerHint(hintId, sub.answer, sub.analysis)}
+        </div>
+      </div>
+      <p class="q__stem">${escapeHtml(sub.stem)}</p>
+      ${renderOptions(sub.options)}
+    </div>`
+}
+
+function renderGroup(question: Question, startNo: number, paperId: string): string {
+  const subs = question.subs ?? []
+  const endNo = startNo + subs.length - 1
+  const range = subs.length > 1 ? `第 ${startNo}–${endNo} 题` : `第 ${startNo} 题`
+  const source = question.source ? `<span class="q__group-source">${escapeHtml(question.source)}</span>` : ''
+
+  const intro = question.stem
+    ? `<p class="q__intro">${escapeHtml(question.stem)}</p>`
+    : ''
+
+  const body = subs
+    .map((sub, offset) => renderSub(sub, startNo + offset, question.type, paperId))
+    .join('')
+
+  return `
+    <article class="q q--group" id="${domId(question.id)}">
+      <div class="q__head">
+        <span class="q__pill q__pill--group">材料题</span>
+        <span class="q__range">${range}</span>
+        ${source}
+      </div>
+      ${question.material ? `<div class="q__material">${escapeHtml(question.material)}</div>` : ''}
+      ${intro}
+      <div class="sub-list">${body}</div>
+    </article>`
+}
+
+/* ---------- 渲染：侧栏 ---------- */
 
 function renderSidebar(activeId: string): string {
   const groups = subjects
@@ -119,18 +244,16 @@ function renderSidebar(activeId: string): string {
                     aria-current="${paper.id === activeId ? 'page' : 'false'}"
                     title="${escapeHtml(paper.title)}"
                   >
-                    <span class="nav__item-title">${escapeHtml(paper.title)}</span>
-                    <span class="nav__item-count">${paper.questions.length} 题</span>
+                    <span class="nav__name">${escapeHtml(paper.title)}</span>
+                    <span class="nav__count">${questionCountOf(paper)} 题</span>
                   </button>
                 </li>`,
             )
             .join('')
 
           return `
-            <div class="nav__kind">
-              <p class="nav__kind-label">${escapeHtml(kind.label)}</p>
-              <ul class="nav__list">${items}</ul>
-            </div>`
+            <p class="nav__kind">${escapeHtml(kind.label)}</p>
+            <ul class="nav__list">${items}</ul>`
         })
         .join('')
 
@@ -138,11 +261,8 @@ function renderSidebar(activeId: string): string {
       if (!kindGroups) return ''
 
       return `
-        <section class="nav__subject">
-          <h2 class="nav__subject-title">
-            <span class="nav__subject-short">${escapeHtml(subject.short)}</span>
-            <span class="nav__subject-full">${escapeHtml(subject.label)}</span>
-          </h2>
+        <section class="nav__group">
+          <p class="nav__title">${escapeHtml(subject.short)}<span>${escapeHtml(subject.label)}</span></p>
           ${kindGroups}
         </section>`
     })
@@ -150,40 +270,53 @@ function renderSidebar(activeId: string): string {
 
   return `
     <aside class="sidebar">
-      <div class="sidebar__card">
-        <p class="sidebar__title">题库目录</p>
-        <nav class="nav" aria-label="试卷分类">${groups}</nav>
-      </div>
+      <p class="sidebar__label">题库目录</p>
+      <nav class="nav" aria-label="试卷分类">${groups}</nav>
     </aside>`
 }
 
+/* ---------- 渲染：试卷 ---------- */
+
 function renderPaper(paper: Paper): string {
   const kindLabel = paper.kind === 'real' ? '真题' : '模考题'
-  const year = paper.year ? `<span class="chip">${paper.year}</span>` : ''
-  const region = paper.region ? `<span class="chip">${escapeHtml(paper.region)}</span>` : ''
+  const total = questionCountOf(paper)
+
+  const metaBits = [
+    `<span class="paper__kind">${kindLabel}</span>`,
+    paper.year ? `<span>${paper.year}</span>` : '',
+    paper.region ? `<span>${escapeHtml(paper.region)}</span>` : '',
+    `<span>共 ${total} 题</span>`,
+  ]
+    .filter(Boolean)
+    .join('')
+
   const description = paper.description
     ? `<p class="paper__desc">${escapeHtml(paper.description)}</p>`
     : ''
-  const questions = paper.questions
-    .map((question, index) => renderQuestion(question, index))
+
+  // 题号按「小问也算一题」连续编号，和真实试卷一致
+  let no = 0
+  const blocks = paper.questions
+    .map((question) => {
+      if (question.subs && question.subs.length > 0) {
+        const startNo = no + 1
+        no += question.subs.length
+        return renderGroup(question, startNo, paper.id)
+      }
+      no += 1
+      return renderQuestion(question, no, paper.id)
+    })
     .join('')
 
   return `
     <section class="paper">
       <header class="paper__head">
-        <div class="paper__chips">
-          <span class="chip chip--kind">${kindLabel}</span>
-          ${year}
-          ${region}
-          <span class="chip chip--count">共 ${paper.questions.length} 题</span>
-        </div>
+        <div class="paper__meta">${metaBits}</div>
         <h1 class="paper__title">${escapeHtml(paper.title)}</h1>
         ${description}
       </header>
-      <div class="q-list">${questions}</div>
-      <footer class="paper__foot">
-        — 本卷结束 · 鼠标移到题目右上角「?」可查看答案与解析 —
-      </footer>
+      <div class="q-list">${blocks}</div>
+      <footer class="paper__foot">— 本卷结束 —</footer>
     </section>`
 }
 
@@ -195,20 +328,24 @@ function renderShell(activePaper: Paper): string {
           <span class="brand__logo" aria-hidden="true">题</span>
           <span class="brand__text">
             <strong>公考题库</strong>
-            <small>Question Bank · 行测 / 真题 / 模考</small>
+            <small>行测 · 真题 / 模考</small>
           </span>
         </a>
         <div class="topbar__right">
-          <span class="stat-chip">${papers.length} 套试卷 · ${totalQuestionCount} 道题</span>
+          <span class="stat">${papers.length} 套试卷 · ${totalQuestionCount} 道题</span>
           <a class="github-link" href="${GITHUB_URL}" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
       </div>
     </header>
     <div class="layout">
       ${renderSidebar(activePaper.id)}
-      <main class="content">${renderPaper(activePaper)}</main>
+      <main class="content">
+        ${renderPaper(activePaper)}
+      </main>
     </div>`
 }
+
+/* ---------- 启动 ---------- */
 
 const root = document.querySelector<HTMLDivElement>('#app')
 if (!root) {
@@ -256,20 +393,94 @@ window.addEventListener('hashchange', () => {
   }
 })
 
-// 事件委托：左侧选卷、点 Logo 回到第一套
-document.addEventListener('click', (event: MouseEvent) => {
-  if (!(event.target instanceof HTMLElement)) return
+/** 从试卷里找出某道题（独立题或小问），用于复制题干 */
+function findQuestion(paperId: string, questionId: string): Question | SubQuestion | undefined {
+  const paper = getPaper(paperId)
+  if (!paper) return undefined
+  for (const question of paper.questions) {
+    if (question.id === questionId) return question
+    const sub = question.subs?.find((item) => item.id === questionId)
+    if (sub) return sub
+  }
+  return undefined
+}
 
-  const paperButton = event.target.closest<HTMLElement>('[data-paper-id]')
+/* ---------- 交互（事件委托） ---------- */
+
+document.addEventListener('click', (event: MouseEvent) => {
+  const target = event.target
+  if (!(target instanceof HTMLElement)) return
+
+  const paperButton = target.closest<HTMLElement>('[data-paper-id]')
   if (paperButton) {
     const id = paperButton.dataset.paperId
     if (id) selectPaper(id)
     return
   }
 
-  const homeLink = event.target.closest<HTMLElement>('[data-home]')
+  const homeLink = target.closest<HTMLElement>('[data-home]')
   if (homeLink) {
     event.preventDefault()
     if (papers[0]) selectPaper(papers[0].id)
+    return
   }
+
+  // 答案：点击切换展开（触屏也能用），移开鼠标或点空白处收起
+  const answerBtn = target.closest<HTMLElement>('[data-answer]')
+  if (answerBtn) {
+    const hint = answerBtn.closest('.answer-hint')
+    if (hint) {
+      const open = hint.classList.toggle('is-open')
+      answerBtn.setAttribute('aria-expanded', String(open))
+    }
+    return
+  }
+
+  // 收藏
+  const favBtn = target.closest<HTMLElement>('[data-fav]')
+  if (favBtn) {
+    const [paperId, questionId] = (favBtn.dataset.fav ?? '').split('|')
+    if (!paperId || !questionId) return
+    const key = favKey(paperId, questionId)
+    const had = favorites.has(key)
+    if (had) {
+      favorites.delete(key)
+    } else {
+      favorites.add(key)
+    }
+    saveFavorites(favorites)
+    favBtn.classList.toggle('is-on', !had)
+    favBtn.innerHTML = had ? ICON.star : ICON.starOn
+    favBtn.setAttribute('aria-pressed', String(!had))
+    favBtn.title = had ? '收藏此题' : '取消收藏'
+    favBtn.setAttribute('aria-label', had ? '收藏此题' : '取消收藏')
+    toast(had ? '已取消收藏' : '已收藏')
+    return
+  }
+
+  // 复制题干
+  const copyBtn = target.closest<HTMLElement>('[data-copy]')
+  if (copyBtn) {
+    const [paperId, questionId] = (copyBtn.dataset.copy ?? '').split('|')
+    if (!paperId || !questionId) return
+    const question = findQuestion(paperId, questionId)
+    if (!question) return
+    const text = [
+      question.stem ?? '',
+      ...(question.options ?? []).map((option) => `${option.key}. ${option.text}`),
+    ].join('\n')
+    navigator.clipboard
+      .writeText(text)
+      .then(() => toast('题干已复制'))
+      .catch(() => toast('浏览器不允许自动复制，请手动选择'))
+    return
+  }
+
+  // 点空白处收起已展开的答案浮层
+  document.querySelectorAll('.answer-hint.is-open').forEach((hint) => {
+    if (!hint.contains(target)) {
+      hint.classList.remove('is-open')
+      hint.querySelector('[data-answer]')?.setAttribute('aria-expanded', 'false')
+    }
+  })
 })
