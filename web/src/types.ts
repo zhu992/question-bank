@@ -10,6 +10,9 @@ export interface QuestionOption {
   image?: string
 }
 
+/** 解析里的图文片段：文字或图片（公式、示意图），按原顺序排布 */
+export type AnalysisBlock = { text: string } | { image: string }
+
 /** 材料里的数据表格（资料分析常用） */
 export interface DataTable {
   /** 表标题，如「2023 年某市服务业主要指标」 */
@@ -33,6 +36,8 @@ export interface SubQuestion {
   answer: string[]
   /** 答案解析（可选，悬停/点击该问的 ? 时一并展示） */
   analysis?: string
+  /** 解析里的图片（公式 / 示意图），有则按片段渲染 */
+  analysisBlocks?: AnalysisBlock[]
   /** 知识点，如「资料分析 · 基期量计算」 */
   knowledgePoint?: string
   /** 难度：1 简单 / 2 中等 / 3 较难 */
@@ -69,6 +74,8 @@ export interface Question {
   subs?: SubQuestion[]
   /** 解析（独立题使用；材料题的解析写在小问里） */
   analysis?: string
+  /** 解析里的图片（公式 / 示意图），有则按片段渲染 */
+  analysisBlocks?: AnalysisBlock[]
   /** 知识点，如「资料分析 · 基期量计算」 */
   knowledgePoint?: string
   /** 难度：1 简单 / 2 中等 / 3 较难 */

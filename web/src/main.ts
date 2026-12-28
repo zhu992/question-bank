@@ -1,5 +1,5 @@
 import './style.css'
-import type { DataTable, Paper, Question, QuestionOption, QuestionType, SubQuestion } from './types'
+import type { AnalysisBlock, DataTable, Paper, Question, QuestionOption, QuestionType, SubQuestion } from './types'
 import { getPaper, kinds, papers, questionCountOf, subjects, totalQuestionCount } from './data/index'
 
 const BASE = import.meta.env.BASE_URL
@@ -111,11 +111,21 @@ function toast(message: string): void {
 /* ---------- 渲染片段 ---------- */
 
 /** 每个小问 / 独立题各自的答案浮层：鼠标悬停、键盘聚焦、点击都能展开 */
-function renderAnswerHint(hintId: string, answer: string[], analysis?: string): string {
+function renderAnswerHint(
+  hintId: string,
+  answer: string[],
+  analysis?: string,
+  blocks?: AnalysisBlock[],
+): string {
   const answerText = answer.length > 0 ? answer.join('、') : '暂无'
-  const analysisHtml = analysis
-    ? `<span class="answer-pop__analysis">${escapeHtml(analysis)}</span>`
-    : ''
+  // 有了图文片段就按原顺序排（公式 / 示意图插在原位），否则退回整段纯文本
+  const analysisHtml = blocks && blocks.length > 0
+    ? blocks
+        .map((block) => ('text' in block
+          ? (block.text ? `<span class="answer-pop__analysis">${escapeHtml(block.text)}</span>` : '')
+          : `<img class="answer-pop__fig" src="${BASE}${escapeHtml(block.image)}" alt="解析配图" loading="lazy">`))
+        .join('')
+    : (analysis ? `<span class="answer-pop__analysis">${escapeHtml(analysis)}</span>` : '')
   return `
     <div class="answer-hint">
       <button
@@ -163,7 +173,7 @@ function renderFigure(images: string[] | undefined, variant = ''): string {
 }
 
 /** 答案浮层默认向上弹；上方空间不足（题目贴屏幕顶部）时改向下弹，避免被顶栏/视口裁掉 */
-function placeAnswerPop(hint: Element): void {
+function placeAnswerPop(hint: Element, attempt = 0): void {
   const pop = hint.querySelector<HTMLElement>('.answer-pop')
   if (!pop) return
   const rect = hint.getBoundingClientRect()
@@ -171,6 +181,14 @@ function placeAnswerPop(hint: Element): void {
   const roomAbove = rect.top - 12
   const need = Math.min(popHeight, window.innerHeight * 0.6)
   hint.classList.toggle('is-flip', roomAbove < need)
+
+  // 解析里的图片是懒加载的，图出来之后浮层才变高，需要再量一次
+  if (attempt < 3) {
+    pop.querySelectorAll('img').forEach((img) => {
+      if (img.complete) return
+      img.addEventListener('load', () => placeAnswerPop(hint, attempt + 1), { once: true })
+    })
+  }
 }
 
 /* ---------- 渲染：独立题 ---------- */
@@ -204,7 +222,7 @@ function renderQuestion(question: Question, no: number, paperId: string): string
             title="复制题干"
             aria-label="复制题干"
           >${ICON.copy}</button>
-          ${renderAnswerHint(hintId, question.answer ?? [], question.analysis)}
+          ${renderAnswerHint(hintId, question.answer ?? [], question.analysis, question.analysisBlocks)}
         </div>
       </div>
       ${material}
@@ -264,7 +282,7 @@ function renderSub(
             title="${isFav ? '取消收藏' : '收藏本问'}"
             aria-label="${isFav ? '取消收藏' : '收藏本问'}"
           >${isFav ? ICON.starOn : ICON.star}</button>
-          ${renderAnswerHint(hintId, sub.answer, sub.analysis)}
+          ${renderAnswerHint(hintId, sub.answer, sub.analysis, sub.analysisBlocks)}
         </div>
       </div>
       <p class="q__stem">${escapeHtml(sub.stem)}</p>

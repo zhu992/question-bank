@@ -36,6 +36,28 @@ def fetch(url, path):
 
 os.makedirs(IMG_DIR, exist_ok=True)
 
+def save_one(url, name):
+    if not url or url.startswith('data:'):
+        return None
+    ext = fetch(url, os.path.join(IMG_DIR, name))
+    return 'img/%s/%s%s' % (PAPER_ID, name, ext) if ext else None
+
+
+def blocks_of(segs, prefix):
+    """把解析片段转成 [{text}] / [{image}]，图片顺序命名后下载"""
+    out = []
+    i = 0
+    for seg in segs or []:
+        if seg.get('img'):
+            i += 1
+            path = save_one(seg['img'], '%s-%d' % (prefix, i))
+            if path:
+                out.append({'image': path})
+        elif seg.get('text'):
+            out.append({'text': seg['text']})
+    return out
+
+
 def localize(urls, prefix):
     """下载图片，返回相对 public 的路径列表（img/<paperId>/xxx.png）"""
     out = []
@@ -101,6 +123,9 @@ for q in raw:
         item['answer'] = answer_arr(q['answer'])
         if q['analysis']:
             item['analysis'] = q['analysis']
+        ablocks = blocks_of(q.get('analysisSegs'), 'q%s-ana' % q['no'])
+        if any('image' in b for b in ablocks):
+            item['analysisBlocks'] = ablocks
         if q['source']:
             item['source'] = q['source']
         questions.append(item)
@@ -130,6 +155,9 @@ for (kind, ref) in order:
                 sub['stemImages'] = imgs
             if sq['analysis']:
                 sub['analysis'] = sq['analysis']
+            ablocks = blocks_of(sq.get('analysisSegs'), 'q%s-ana' % sq['no'])
+            if any('image' in b for b in ablocks):
+                sub['analysisBlocks'] = ablocks
             if sq['kp']:
                 sub['knowledgePoint'] = kp_str(sq['kp'])
             d = doubt(sq['rate'])

@@ -712,6 +712,15 @@ a {
   pointer-events: auto;
 }
 
+.answer-pop__fig {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 12px 0 4px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+}
+
 .answer-pop__label {
   display: block;
   font-size: 11px;
