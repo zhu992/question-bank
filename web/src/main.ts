@@ -1,5 +1,5 @@
 import './style.css'
-import type { Paper, Question, QuestionOption, QuestionType, SubQuestion } from './types'
+import type { DataTable, Paper, Question, QuestionOption, QuestionType, SubQuestion } from './types'
 import { getPaper, kinds, papers, questionCountOf, subjects, totalQuestionCount } from './data/index'
 
 const HASH_PREFIX = '#/paper/'
@@ -165,15 +165,43 @@ function renderQuestion(question: Question, no: number, paperId: string): string
     </article>`
 }
 
-/* ---------- 渲染：材料题（材料 + 多个小问） ---------- */
+/* ---------- 渲染：材料题（左材料 + 右侧小问标签页） ---------- */
 
-function renderSub(sub: SubQuestion, no: number, type: QuestionType, paperId: string): string {
+function renderTable(table: DataTable): string {
+  const head = table.headers
+    .map((cell) => `<th scope="col">${escapeHtml(cell)}</th>`)
+    .join('')
+  const rows = table.rows
+    .map(
+      (row) =>
+        `<tr>${row.map((cell) => `<td>${escapeHtml(cell)}</td>`).join('')}</tr>`,
+    )
+    .join('')
+  const caption = table.title ? `<caption>${escapeHtml(table.title)}</caption>` : ''
+
+  return `
+    <div class="table-wrap">
+      <table class="data-table">
+        ${caption}
+        <thead><tr>${head}</tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>`
+}
+
+function renderSub(
+  sub: SubQuestion,
+  no: number,
+  type: QuestionType,
+  paperId: string,
+  active: boolean,
+): string {
   const hintId = `answer-${domId(sub.id)}`
   const key = favKey(paperId, sub.id)
   const isFav = favorites.has(key)
 
   return `
-    <div class="sub" id="${domId(sub.id)}">
+    <div class="sub${active ? ' is-active' : ''}" id="${domId(sub.id)}" aria-hidden="${!active}">
       <div class="sub__head">
         <span class="q__no">${no}.</span>
         <span class="q__pill">${TYPE_LABEL[type]}</span>
@@ -196,28 +224,43 @@ function renderSub(sub: SubQuestion, no: number, type: QuestionType, paperId: st
 
 function renderGroup(question: Question, startNo: number, paperId: string): string {
   const subs = question.subs ?? []
-  const endNo = startNo + subs.length - 1
-  const range = subs.length > 1 ? `第 ${startNo}–${endNo} 题` : `第 ${startNo} 题`
-  const source = question.source ? `<span class="q__group-source">${escapeHtml(question.source)}</span>` : ''
 
-  const intro = question.stem
-    ? `<p class="q__intro">${escapeHtml(question.stem)}</p>`
-    : ''
+  // 小问标签：126题 / 127题 ……
+  const tabs = subs
+    .map(
+      (_sub, offset) => `
+        <button
+          type="button"
+          class="sub-tab${offset === 0 ? ' is-active' : ''}"
+          data-sub-tab="${offset}"
+          role="tab"
+          aria-selected="${offset === 0}"
+        >${startNo + offset}题</button>`,
+    )
+    .join('')
 
   const body = subs
-    .map((sub, offset) => renderSub(sub, startNo + offset, question.type, paperId))
+    .map((sub, offset) => renderSub(sub, startNo + offset, question.type, paperId, offset === 0))
     .join('')
+
+  const materialHtml = question.material
+    ? `<div class="q__material">${escapeHtml(question.material)}</div>`
+    : ''
+  const tableHtml = question.table ? renderTable(question.table) : ''
 
   return `
     <article class="q q--group" id="${domId(question.id)}">
-      <div class="q__head">
-        <span class="q__pill q__pill--group">材料题</span>
-        <span class="q__range">${range}</span>
-        ${source}
+      <div class="group-layout">
+        <div class="group-material">
+          <span class="q__pill q__pill--material">材料</span>
+          ${materialHtml}
+          ${tableHtml}
+        </div>
+        <div class="group-questions">
+          <div class="sub-tabs" role="tablist" aria-label="小问切换">${tabs}</div>
+          <div class="sub-body">${body}</div>
+        </div>
       </div>
-      ${question.material ? `<div class="q__material">${escapeHtml(question.material)}</div>` : ''}
-      ${intro}
-      <div class="sub-list">${body}</div>
     </article>`
 }
 
@@ -422,6 +465,26 @@ document.addEventListener('click', (event: MouseEvent) => {
   if (homeLink) {
     event.preventDefault()
     if (papers[0]) selectPaper(papers[0].id)
+    return
+  }
+
+  // 小问标签切换（材料题：126题 / 127题 ……）
+  const subTab = target.closest<HTMLElement>('[data-sub-tab]')
+  if (subTab) {
+    const group = subTab.closest('.q--group')
+    const index = subTab.dataset.subTab
+    if (group && index !== undefined) {
+      group.querySelectorAll<HTMLElement>('[data-sub-tab]').forEach((tab, i) => {
+        const on = String(i) === index
+        tab.classList.toggle('is-active', on)
+        tab.setAttribute('aria-selected', String(on))
+      })
+      group.querySelectorAll<HTMLElement>('.sub').forEach((panel, i) => {
+        const on = String(i) === index
+        panel.classList.toggle('is-active', on)
+        panel.setAttribute('aria-hidden', String(!on))
+      })
+    }
     return
   }
 

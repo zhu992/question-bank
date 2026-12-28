@@ -8,6 +8,16 @@ export interface QuestionOption {
   text: string
 }
 
+/** 材料里的数据表格（资料分析常用） */
+export interface DataTable {
+  /** 表标题，如「2023 年某市服务业主要指标」 */
+  title?: string
+  /** 表头单元格 */
+  headers: string[]
+  /** 数据行，每行单元格数量与表头一致 */
+  rows: string[][]
+}
+
 /** 材料题下的小问：一个材料可以挂多问，每问各有自己的答案与解析 */
 export interface SubQuestion {
   /** 全局唯一 ID，建议：试卷id-大题号-小题号，如 xingce-real-demo-q6-1 */
@@ -41,6 +51,8 @@ export interface Question {
   stem?: string
   /** 材料（资料分析给定资料等），没有则省略 */
   material?: string
+  /** 材料里的数据表格（可选），与 material 一起显示在左栏 */
+  table?: DataTable
   /** 独立题选项（材料题可省略） */
   options?: QuestionOption[]
   /** 独立题答案（材料题可省略） */

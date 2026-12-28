@@ -451,69 +451,141 @@ a {
   letter-spacing: 0.2px;
 }
 
-/* ---------- 材料题：一段材料 + 多个小问 ---------- */
+/* ---------- 材料题：左右分栏（左材料 / 右小问标签页） ---------- */
 
-.q--group .q__head {
-  margin-bottom: 14px;
+.q--group {
+  padding: 26px 0;
 }
 
-.q__pill--group {
+.group-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
+  align-items: start;
+}
+
+.group-material {
+  padding-right: 30px;
+  border-right: 1px solid var(--line);
+  position: sticky;
+  top: 72px;
+  max-height: calc(100vh - 100px);
+  overflow-y: auto;
+}
+
+.group-questions {
+  padding-left: 30px;
+}
+
+.q__pill--material {
+  margin-bottom: 16px;
   background: var(--surface-tint);
   color: var(--brand-strong);
 }
 
-.q__range {
-  font-size: 12.5px;
-  color: var(--muted);
-  letter-spacing: 0.2px;
+/* 分栏里的材料不带底色与边框，直接排文字 */
+.q--group .q__material {
+  margin: 0;
+  padding: 0;
+  background: none;
+  border-left: 0;
+  border-radius: 0;
+  font-size: 15px;
+  line-height: 2;
+  color: var(--ink-2);
 }
 
-.q__group-source {
-  margin-left: auto;
-  font-size: 12px;
-  color: var(--muted-2);
+.table-wrap {
+  margin: 18px 0 0;
+  overflow-x: auto;
 }
 
-.q__intro {
-  margin: 14px 0 4px;
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.data-table caption {
+  caption-side: top;
+  padding-bottom: 10px;
   font-size: 13.5px;
-  line-height: 1.8;
-  color: var(--muted);
+  font-weight: 600;
+  color: var(--ink-strong);
+  text-align: center;
 }
 
-.sub-list {
-  margin-top: 8px;
+.data-table th,
+.data-table td {
+  border: 1px solid #d9ded9;
+  padding: 7px 10px;
+  text-align: center;
+}
+
+.data-table th {
+  background: #f6f8f6;
+  font-weight: 600;
+}
+
+.data-table tbody tr:nth-child(even) td {
+  background: #fbfcfb;
+}
+
+/* 小问标签页 */
+
+.sub-tabs {
+  display: flex;
+  gap: 30px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 24px;
+}
+
+.sub-tab {
+  padding: 0 0 12px;
+  border: 0;
+  background: none;
+  font-size: 14px;
+  color: var(--muted);
+  cursor: pointer;
+  position: relative;
+  letter-spacing: 0.2px;
+  transition: color 0.15s ease;
+}
+
+.sub-tab:hover {
+  color: var(--brand);
+}
+
+.sub-tab.is-active {
+  color: var(--brand-strong);
+  font-weight: 600;
+}
+
+.sub-tab.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--brand);
 }
 
 .sub {
-  padding: 22px 0 18px;
-  border-top: 1px dashed var(--line-2);
+  display: none;
 }
 
-.sub:first-child {
-  border-top: 0;
-  padding-top: 16px;
-}
-
-.sub:last-child {
-  padding-bottom: 0;
+.sub.is-active {
+  display: block;
 }
 
 .sub__head {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-bottom: 12px;
-}
-
-.sub .q__stem {
-  font-size: 16.5px;
-  line-height: 1.9;
-  margin-bottom: 4px;
-}
-
-.sub .q__options {
-  margin-top: 12px;
+  margin-bottom: 14px;
 }
 
 /* ---------- 答案浮层 ---------- */
@@ -714,6 +786,26 @@ a {
 
   .q {
     padding: 26px 0 24px;
+  }
+
+  .group-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .group-material {
+    position: static;
+    max-height: none;
+    padding: 0 0 22px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .group-questions {
+    padding: 22px 0 0;
+  }
+
+  .sub-tabs {
+    gap: 22px;
   }
 
   .q__stem {
