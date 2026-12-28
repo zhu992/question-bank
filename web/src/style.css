@@ -66,10 +66,23 @@ a {
 .topbar__inner {
   padding: 0 24px;
   height: 56px;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, auto) minmax(0, 1fr) minmax(0, auto);
   align-items: center;
-  justify-content: space-between;
   gap: 16px;
+}
+
+/* 顶栏中间：当前套题名 */
+.topbar__title {
+  margin: 0;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .brand {
@@ -77,6 +90,9 @@ a {
   align-items: center;
   gap: 10px;
   min-width: 0;
+  max-width: 100%;
+  flex: 0 1 auto;
+  overflow: hidden;
 }
 
 .brand__logo {

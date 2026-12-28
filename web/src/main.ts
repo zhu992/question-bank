@@ -387,6 +387,10 @@ function renderPaper(paper: Paper): string {
 }
 
 function renderShell(activePaper: Paper): string {
+  // 顶栏居中显示当前套题名，侧栏收起也知道在看哪一套
+  const subjectShort = subjects.find((item) => item.id === activePaper.subject)?.short ?? activePaper.subject
+  const kindLabel = activePaper.kind === 'real' ? '真题' : '模考题'
+  const crumb = `${subjectShort} · ${kindLabel}`
   return `
     <div class="shell${navOpen ? ' nav-open' : ''}">
     <header class="topbar">
@@ -401,14 +405,15 @@ function renderShell(activePaper: Paper): string {
           title="${navOpen ? '收起题库目录' : '展开题库目录'}"
           aria-label="${navOpen ? '收起题库目录' : '展开题库目录'}"
         >${ICON.menu}</button>
-        <a class="brand" href="#/" data-home>
+        <a class="brand" href="#/" data-home title="公考题库 · ${escapeHtml(crumb)}">
           <span class="brand__logo" aria-hidden="true">题</span>
           <span class="brand__text">
             <strong>公考题库</strong>
-            <small>行测 · 真题 / 模考</small>
+            <small>${escapeHtml(crumb)}</small>
           </span>
         </a>
         </div>
+        <h2 class="topbar__title" title="${escapeHtml(activePaper.title)}">${escapeHtml(activePaper.title)}</h2>
         <div class="topbar__right">
           <span class="stat">${papers.length} 套试卷 · ${totalQuestionCount} 道题</span>
           <a class="github-link" href="${GITHUB_URL}" target="_blank" rel="noopener noreferrer">GitHub</a>
