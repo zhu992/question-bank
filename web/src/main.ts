@@ -162,6 +162,17 @@ function renderFigure(images: string[] | undefined, variant = ''): string {
   return `<div class="q__figs${variant ? ' ' + variant : ''}">${list}</div>`
 }
 
+/** 答案浮层默认向上弹；上方空间不足（题目贴屏幕顶部）时改向下弹，避免被顶栏/视口裁掉 */
+function placeAnswerPop(hint: Element): void {
+  const pop = hint.querySelector<HTMLElement>('.answer-pop')
+  if (!pop) return
+  const rect = hint.getBoundingClientRect()
+  const popHeight = pop.offsetHeight || 240
+  const roomAbove = rect.top - 12
+  const need = Math.min(popHeight, window.innerHeight * 0.6)
+  hint.classList.toggle('is-flip', roomAbove < need)
+}
+
 /* ---------- 渲染：独立题 ---------- */
 
 function renderQuestion(question: Question, no: number, paperId: string): string {
@@ -507,6 +518,18 @@ function findQuestion(paperId: string, questionId: string): Question | SubQuesti
 
 /* ---------- 交互（事件委托） ---------- */
 
+document.addEventListener('pointerover', (event: Event) => {
+  const target = event.target as Element | null
+  const hint = target?.closest?.('.answer-hint')
+  if (hint) placeAnswerPop(hint)
+})
+
+document.addEventListener('focusin', (event: Event) => {
+  const target = event.target as Element | null
+  const hint = target?.closest?.('.answer-hint')
+  if (hint) placeAnswerPop(hint)
+})
+
 document.addEventListener('click', (event: MouseEvent) => {
   const target = event.target
   // 图标按钮里是 <svg>，点击落点可能是 SVG 元素，必须按 Element 判断而不是 HTMLElement
@@ -573,6 +596,7 @@ document.addEventListener('click', (event: MouseEvent) => {
     const hint = answerBtn.closest('.answer-hint')
     if (hint) {
       const open = hint.classList.toggle('is-open')
+      if (open) placeAnswerPop(hint)
       answerBtn.setAttribute('aria-expanded', String(open))
     }
     return
