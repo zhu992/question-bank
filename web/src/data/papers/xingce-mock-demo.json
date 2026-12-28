@@ -1,0 +1,92 @@
+{
+  "id": "xingce-mock-demo",
+  "title": "行测模考 · 示例卷（5 题）",
+  "subject": "xingce",
+  "kind": "mock",
+  "region": "演示",
+  "description": "用来说明「模考题」分组的示例卷。题目为自编演示题；你的模考卷照此格式新建 JSON 即可，导航会按「真题 / 模考题」自动归类。",
+  "questions": [
+    {
+      "id": "xingce-mock-demo-q1",
+      "type": "single",
+      "knowledgePoint": "数量关系 · 工程问题",
+      "difficulty": 1,
+      "stem": "一项工程，甲单独完成需要 12 天，乙单独完成需要 6 天。若两人合作，完成这项工程需要多少天？",
+      "options": [
+        { "key": "A", "text": "3 天" },
+        { "key": "B", "text": "4 天" },
+        { "key": "C", "text": "5 天" },
+        { "key": "D", "text": "6 天" }
+      ],
+      "answer": ["B"],
+      "analysis": "设工程量总量为 12（12 与 6 的最小公倍数），则甲每天效率 1、乙每天效率 2，合作效率 3。\n所需时间 = 12 ÷ 3 = 4（天）。",
+      "source": "示例数据（自编，非真题原题）"
+    },
+    {
+      "id": "xingce-mock-demo-q2",
+      "type": "single",
+      "knowledgePoint": "资料分析 · 增长率计算",
+      "difficulty": 1,
+      "material": "2020 年末某市高新技术企业为 800 家；2023 年末达到 1200 家。",
+      "stem": "2023 年末该市高新技术企业数量比 2020 年末增长了：",
+      "options": [
+        { "key": "A", "text": "33.3%" },
+        { "key": "B", "text": "40%" },
+        { "key": "C", "text": "50%" },
+        { "key": "D", "text": "66.7%" }
+      ],
+      "answer": ["C"],
+      "analysis": "增长率 =（现期量 − 基期量）÷ 基期量 =（1200 − 800）÷ 800 = 50%。\n注意分母是基期（2020 年）的 800 家。",
+      "source": "示例数据（自编，非真题原题）"
+    },
+    {
+      "id": "xingce-mock-demo-q3",
+      "type": "single",
+      "knowledgePoint": "判断推理 · 类比推理",
+      "difficulty": 1,
+      "stem": "医生 ∶ 手术刀",
+      "options": [
+        { "key": "A", "text": "农民 ∶ 土地" },
+        { "key": "B", "text": "教师 ∶ 粉笔" },
+        { "key": "C", "text": "学生 ∶ 书本" },
+        { "key": "D", "text": "司机 ∶ 公路" }
+      ],
+      "answer": ["B"],
+      "analysis": "题干为「职业 ∶ 该职业使用的工具」。\n手术刀是医生使用的工具，粉笔是教师使用的工具，关系一致。\nA、D 为「职业 ∶ 工作场所」，C 为「主体 ∶ 使用的物品」但不属于职业工具关系，均不如 B 贴切。",
+      "source": "示例数据（自编，非真题原题）"
+    },
+    {
+      "id": "xingce-mock-demo-q4",
+      "type": "single",
+      "knowledgePoint": "常识判断 · 物理常识",
+      "difficulty": 1,
+      "stem": "夏天从冰箱中取出的饮料瓶，外壁很快出现一层水珠。这一现象属于：",
+      "options": [
+        { "key": "A", "text": "熔化" },
+        { "key": "B", "text": "汽化" },
+        { "key": "C", "text": "液化" },
+        { "key": "D", "text": "凝华" }
+      ],
+      "answer": ["C"],
+      "analysis": "空气中的水蒸气遇到温度较低的瓶壁，放热变成小水滴附着在瓶壁上，属于液化。\n常见物态变化：熔化（固→液）、汽化（液→气）、液化（气→液）、凝华（气→固）。",
+      "source": "示例数据（自编，非真题原题）"
+    },
+    {
+      "id": "xingce-mock-demo-q5",
+      "type": "single",
+      "knowledgePoint": "资料分析 · 比重计算",
+      "difficulty": 1,
+      "material": "2023 年某省地区生产总值为 50000 亿元，其中第三产业增加值为 27500 亿元。",
+      "stem": "2023 年该省第三产业增加值占地区生产总值的比重为：",
+      "options": [
+        { "key": "A", "text": "45%" },
+        { "key": "B", "text": "50%" },
+        { "key": "C", "text": "55%" },
+        { "key": "D", "text": "60%" }
+      ],
+      "answer": ["C"],
+      "analysis": "比重 = 部分量 ÷ 整体量 = 27500 ÷ 50000 = 55%。\n提示：27500 ÷ 50000 可视作 275 ÷ 500 = 0.55，直接用除法估量级即可。",
+      "source": "示例数据（自编，非真题原题）"
+    }
+  ]
+}

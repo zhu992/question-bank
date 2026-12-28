@@ -1,1 +1,135 @@
-# question-bank
+# 公考题库 Question Bank
+
+用 **Vite + TypeScript** 搭建的静态题库站点：按「科目 → 真题 / 模考题 → 试卷」浏览行测题目，每道题右上角有 `?`，**鼠标悬停（或键盘 Tab、手机点按）即可查看参考答案与解析**。纯静态构建，自动部署到 GitHub Pages。
+
+线上地址（部署完成后）：<https://zhu992.github.io/question-bank/>
+
+## 功能
+
+- 左侧目录：行政职业能力测验 → 真题 / 模考题 → 具体试卷；切换试卷会写入地址 `#/paper/试卷id`，可刷新、可分享。
+- 题目卡片：题号、题型、知识点、难度、材料、题干、A–D 选项。
+- 答案提示：题目右上角 `?`，悬停显示参考答案与解析（纯 CSS 显隐，支持键盘与触屏）。
+- 全站只读一份数据：`web/src/data/papers/*.json`，新增试卷无需改任何代码。
+- 护眼豆沙绿主题、响应式布局（手机上目录移到内容上方）。
+
+## 目录结构
+
+```text
+question-bank/
+├── .github/workflows/deploy.yml   # 推到 main 自动构建并部署 Pages
+├── web/                          # Vite + TypeScript 前端
+│   ├── index.html
+│   ├── vite.config.ts            # base: '/question-bank/'（适配 GitHub Pages 子路径）
+│   └── src/
+│       ├── main.ts               # 渲染与交互
+│       ├── style.css             # 全部样式
+│       ├── types.ts              # 题目 / 试卷类型定义
+│       └── data/
+│           ├── meta.ts           # 科目（行测）与分组（真题 / 模考题）配置
+│           ├── index.ts          # 自动汇总 papers/ 下所有 JSON
+│           └── papers/           # ★ 题库数据：一份试卷一个 JSON
+│               ├── xingce-real-demo.json
+│               └── xingce-mock-demo.json
+├── .gitignore
+└── README.md
+```
+
+## 本地开发
+
+需要 Node.js 20.19+（推荐 22）。
+
+```bash
+cd web
+npm install     # 首次
+npm run dev
+```
+
+浏览器打开：<http://localhost:5173/question-bank/>（路径要带 `/question-bank/`，因为配置了 base）。
+
+```bash
+npm run build     # 类型检查 + 生产构建，产物在 web/dist
+npm run preview   # 预览生产构建
+```
+
+## 如何添加题目
+
+**加题只改 JSON，不用碰代码。** 在 `web/src/data/papers/` 新建一个文件，例如 `2024-guokao-xingzheng.json`：
+
+```json
+{
+  "id": "2024-guokao-xingzheng",
+  "title": "2024 国考行测（行政执法卷）",
+  "subject": "xingce",
+  "kind": "real",
+  "year": 2024,
+  "region": "国考",
+  "description": "试卷说明，可省略",
+  "questions": [
+    {
+      "id": "2024-guokao-xingzheng-q1",
+      "type": "single",
+      "knowledgePoint": "资料分析 · 基期量计算",
+      "difficulty": 2,
+      "material": "资料分析的给定材料，没有就省略这个字段",
+      "stem": "题干文字，需要换行就写 \\n",
+      "options": [
+        { "key": "A", "text": "选项 A" },
+        { "key": "B", "text": "选项 B" },
+        { "key": "C", "text": "选项 C" },
+        { "key": "D", "text": "选项 D" }
+      ],
+      "answer": ["B"],
+      "analysis": "解析文字，可省略",
+      "source": "2024 国考行测（行政执法卷）"
+    }
+  ]
+}
+```
+
+字段说明：
+
+| 字段 | 必填 | 说明 |
+| --- | --- | --- |
+| `id` | 是 | 试卷唯一 id；题目 id 建议「试卷id-题号」，也必须唯一 |
+| `title` | 是 | 试卷名，显示在左侧目录 |
+| `subject` | 是 | 科目 id，目前只有 `xingce`（行测） |
+| `kind` | 是 | `real` = 真题，`mock` = 模考题；决定左侧分组 |
+| `year` / `region` | 否 | 年份、地区或考试类型，显示为标签 |
+| `type` | 是 | `single` 单选 / `multiple` 多选 / `judge` 判断 |
+| `options` | 是 | 选项数组，`key` 用 A/B/C/D |
+| `answer` | 是 | 答案数组：单选写 `["B"]`，多选写 `["A","C"]` |
+| `difficulty` | 否 | 1 简单 / 2 中等 / 3 较难 |
+| `material` / `analysis` / `knowledgePoint` / `source` | 否 | 材料、解析、知识点、题源 |
+
+注意：
+
+- 答案 `answer` 里的字母必须和 `options` 的 `key` 一一对应；
+- 题干按**纯文本**渲染，不要写 HTML 标签，换行用 `\n`；
+- 新增科目（例如申论）：在 `web/src/data/meta.ts` 的 `subjects` 里加一项，试卷里 `subject` 填对应 id，左侧导航自动出现新分组。
+
+## 部署到 GitHub Pages
+
+1. 仓库需为 **Public**（免费账号的 Pages 要求公开仓库）：Settings → General → Danger Zone → Change repository visibility。
+2. 提交并推送：
+
+   ```bash
+   cd ~/develop-projects/question-bank
+   git add .
+   git commit -m "feat: 题库站点与自动部署"
+   git push
+   ```
+
+3. 打开仓库 **Settings → Pages**，把 **Build and deployment → Source** 选为 **GitHub Actions**（不要选 “Deploy from a branch”）。
+4. 进 **Actions** 标签，等 `Deploy web to GitHub Pages` 跑完，访问 <https://zhu992.github.io/question-bank/>。
+5. 之后每次 `git push` 到 `main` 都会自动重新部署，一般 1–2 分钟生效。
+
+### 常见问题
+
+- **页面只有标题、没有题目**：这是旧版用 `fetch('/data/...')` 的问题，当前版本已改为构建期静态导入（`import.meta.glob`），不会再出现；若仍异常，按 `Cmd + Shift + R` 清缓存刷新。
+- **资源 404 / 白屏**：确认 `web/vite.config.ts` 的 `base` 是 `/question-bank/`，且 Pages 的 Source 是 GitHub Actions。
+- **本地打开 404**：地址必须带后缀 `/question-bank/`。
+- **自定义域名**：在 Settings → Pages 配置域名后，把 `base` 改为 `/`。
+
+## 版权提醒
+
+真题、模拟题及解析可能涉及出版机构或培训机构的版权。本仓库用于个人学习整理；若公开可见，请只放本人整理或有权使用的内容，避免整卷搬运受版权保护的商业材料。
