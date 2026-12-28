@@ -5,6 +5,7 @@ import { getPaper, kinds, papers, questionCountOf, subjects, totalQuestionCount 
 const HASH_PREFIX = '#/paper/'
 const GITHUB_URL = 'https://github.com/zhu992/question-bank'
 const FAV_KEY = 'qb:favorites'
+const NAV_KEY = 'qb:nav-open'
 
 const TYPE_LABEL: Record<QuestionType, string> = {
   single: '单选题',
@@ -18,6 +19,7 @@ const ICON = {
   starOn: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.7l2.55 5.2 5.7.82-4.13 4 .98 5.68L12 16.72l-5.1 2.68.98-5.68-4.13-4 5.7-.82z"/></svg>',
   copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.2"/><path d="M15 5.5A1.5 1.5 0 0 0 13.5 4H6.2A2.2 2.2 0 0 0 4 6.2v7.3A1.5 1.5 0 0 0 5.5 15"/></svg>',
   help: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.3"/><path d="M9.7 9.5a2.35 2.35 0 1 1 3.3 2.15c-.72.35-1.1.82-1.1 1.6v.2"/><circle cx="12" cy="16.5" r="0.85" fill="currentColor" stroke="none"/></svg>',
+  menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>',
 }
 
 /** 全部按纯文本渲染，避免题干中的 <、& 等字符破坏页面结构 */
@@ -65,6 +67,27 @@ function saveFavorites(set: Set<string>): void {
 }
 
 let favorites = loadFavorites()
+
+function loadNavOpen(): boolean {
+  try {
+    const raw = window.localStorage.getItem(NAV_KEY)
+    if (raw === '1') return true
+    if (raw === '0') return false
+  } catch {
+    // 忽略无法读取的情况，走默认值
+  }
+  return window.innerWidth > 920
+}
+
+function saveNavOpen(open: boolean): void {
+  try {
+    window.localStorage.setItem(NAV_KEY, open ? '1' : '0')
+  } catch {
+    // 隐私模式写入失败时忽略
+  }
+}
+
+let navOpen = loadNavOpen()
 
 function favKey(paperId: string, questionId: string): string {
   return `${paperId}:${questionId}`
@@ -312,7 +335,7 @@ function renderSidebar(activeId: string): string {
     .join('')
 
   return `
-    <aside class="sidebar">
+    <aside class="sidebar" id="paper-nav">
       <p class="sidebar__label">题库目录</p>
       <nav class="nav" aria-label="试卷分类">${groups}</nav>
     </aside>`
@@ -365,8 +388,19 @@ function renderPaper(paper: Paper): string {
 
 function renderShell(activePaper: Paper): string {
   return `
+    <div class="shell${navOpen ? ' nav-open' : ''}">
     <header class="topbar">
       <div class="topbar__inner">
+        <div class="topbar__left">
+        <button
+          type="button"
+          class="nav-toggle"
+          data-nav-toggle
+          aria-expanded="${navOpen}"
+          aria-controls="paper-nav"
+          title="${navOpen ? '收起题库目录' : '展开题库目录'}"
+          aria-label="${navOpen ? '收起题库目录' : '展开题库目录'}"
+        >${ICON.menu}</button>
         <a class="brand" href="#/" data-home>
           <span class="brand__logo" aria-hidden="true">题</span>
           <span class="brand__text">
@@ -374,6 +408,7 @@ function renderShell(activePaper: Paper): string {
             <small>行测 · 真题 / 模考</small>
           </span>
         </a>
+        </div>
         <div class="topbar__right">
           <span class="stat">${papers.length} 套试卷 · ${totalQuestionCount} 道题</span>
           <a class="github-link" href="${GITHUB_URL}" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -385,6 +420,7 @@ function renderShell(activePaper: Paper): string {
       <main class="content">
         ${renderPaper(activePaper)}
       </main>
+    </div>
     </div>`
 }
 
@@ -452,12 +488,34 @@ function findQuestion(paperId: string, questionId: string): Question | SubQuesti
 
 document.addEventListener('click', (event: MouseEvent) => {
   const target = event.target
-  if (!(target instanceof HTMLElement)) return
+  // 图标按钮里是 <svg>，点击落点可能是 SVG 元素，必须按 Element 判断而不是 HTMLElement
+  if (!(target instanceof Element)) return
+
+  const navToggle = target.closest<HTMLElement>('[data-nav-toggle]')
+  if (navToggle) {
+    navOpen = !navOpen
+    saveNavOpen(navOpen)
+    const shell = document.querySelector('.shell')
+    if (shell) shell.classList.toggle('nav-open', navOpen)
+    navToggle.setAttribute('aria-expanded', String(navOpen))
+    const label = navOpen ? '收起题库目录' : '展开题库目录'
+    navToggle.setAttribute('title', label)
+    navToggle.setAttribute('aria-label', label)
+    return
+  }
 
   const paperButton = target.closest<HTMLElement>('[data-paper-id]')
   if (paperButton) {
     const id = paperButton.dataset.paperId
-    if (id) selectPaper(id)
+    if (id) {
+      selectPaper(id)
+      // 手机上是抽屉式目录，选完自动收起
+      if (window.innerWidth <= 920 && navOpen) {
+        navOpen = false
+        saveNavOpen(navOpen)
+        render()
+      }
+    }
     return
   }
 
