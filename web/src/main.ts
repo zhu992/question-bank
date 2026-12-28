@@ -21,6 +21,7 @@ const ICON = {
   copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.2"/><path d="M15 5.5A1.5 1.5 0 0 0 13.5 4H6.2A2.2 2.2 0 0 0 4 6.2v7.3A1.5 1.5 0 0 0 5.5 15"/></svg>',
   help: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.3"/><path d="M9.7 9.5a2.35 2.35 0 1 1 3.3 2.15c-.72.35-1.1.82-1.1 1.6v.2"/><circle cx="12" cy="16.5" r="0.85" fill="currentColor" stroke="none"/></svg>',
   menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>',
+  chevron: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg>',
 }
 
 /** 全部按纯文本渲染，避免题干中的 <、& 等字符破坏页面结构 */
@@ -490,6 +491,13 @@ function renderShell(activePaper: Paper): string {
         </div>
       </div>
     </header>
+    <button
+      type="button"
+      class="topbar-peek"
+      data-topbar-peek
+      title="展开顶栏"
+      aria-label="展开顶栏"
+    >${ICON.chevron}</button>
     <div class="layout">
       ${renderSidebar(activePaper.id)}
       <main class="content">
@@ -497,6 +505,44 @@ function renderShell(activePaper: Paper): string {
       </main>
     </div>
     </div>`
+}
+
+/* ---------- 顶栏：向下滚动自动收起，向上滚动 / 碰顶部 / 点把手再展开 ---------- */
+
+let topbarHidden = false
+
+function syncTopbar(): void {
+  document.querySelector('.shell')?.classList.toggle('topbar-collapsed', topbarHidden)
+}
+
+function setTopbarHidden(next: boolean): void {
+  if (topbarHidden === next) return
+  topbarHidden = next
+  syncTopbar()
+}
+
+function attachTopbarAutohide(): void {
+  let lastY = window.scrollY
+  window.addEventListener(
+    'scroll',
+    () => {
+      const y = window.scrollY
+      const dy = y - lastY
+      lastY = y
+      if (y < 80) {
+        setTopbarHidden(false)
+      } else if (dy > 6 && y > 160) {
+        setTopbarHidden(true)
+      } else if (dy < -6) {
+        setTopbarHidden(false)
+      }
+    },
+    { passive: true },
+  )
+  // 鼠标顶到窗口最上沿就展开，不用去找那个把手
+  document.addEventListener('pointermove', (event: PointerEvent) => {
+    if (topbarHidden && event.clientY <= 10) setTopbarHidden(false)
+  })
 }
 
 /* ---------- 启动 ---------- */
@@ -518,6 +564,7 @@ function render(): void {
   }
   activeId = paper.id
   app.innerHTML = renderShell(paper)
+  syncTopbar()
 }
 
 function selectPaper(id: string): void {
@@ -573,10 +620,18 @@ document.addEventListener('focusin', (event: Event) => {
   if (hint) placeAnswerPop(hint)
 })
 
+attachTopbarAutohide()
+
 document.addEventListener('click', (event: MouseEvent) => {
   const target = event.target
   // 图标按钮里是 <svg>，点击落点可能是 SVG 元素，必须按 Element 判断而不是 HTMLElement
   if (!(target instanceof Element)) return
+
+  const peek = target.closest<HTMLElement>('[data-topbar-peek]')
+  if (peek) {
+    setTopbarHidden(false)
+    return
+  }
 
   const navToggle = target.closest<HTMLElement>('[data-nav-toggle]')
   if (navToggle) {

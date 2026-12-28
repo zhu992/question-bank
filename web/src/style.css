@@ -61,6 +61,57 @@ a {
   background: rgba(255, 255, 255, 0.92);
   backdrop-filter: saturate(180%) blur(12px);
   border-bottom: 1px solid var(--line);
+  transition: transform 0.24s ease;
+}
+
+/* 往下读的时候顶栏整条滑走，把屏幕让给题目 */
+.shell.topbar-collapsed .topbar {
+  transform: translateY(-100%);
+}
+
+/* 收起后顶部留一个小把手，点一下 / 鼠标碰屏幕最上沿就展开 */
+.topbar-peek {
+  position: fixed;
+  top: 8px;
+  left: 50%;
+  z-index: 31;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--muted);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -8px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.topbar-peek svg {
+  width: 16px;
+  height: 16px;
+}
+
+.shell.topbar-collapsed .topbar-peek {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, 0);
+}
+
+.topbar-peek:hover {
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .topbar,
+  .topbar-peek {
+    transition: none;
+  }
 }
 
 .topbar__inner {
