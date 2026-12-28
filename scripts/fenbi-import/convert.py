@@ -26,10 +26,19 @@ def fetch(url, path):
     except Exception as e:
         print('  ! fail', url, e)
         return False
-    if len(data) < 200:
-        print('  ! tiny', url, len(data))
+    # 粉笔的行内公式图只有一二百字节，不能按体积判废，得看文件头
+    head = data[:16]
+    if data.startswith(b'\x89PNG'):
+        ext = '.png'
+    elif data.startswith(b'\xff\xd8'):
+        ext = '.jpg'
+    elif data.startswith(b'GIF8'):
+        ext = '.gif'
+    elif b'<svg' in head.lower() or b'<?xml' in head.lower():
+        ext = '.svg'
+    else:
+        print('  ! not image', url, len(data))
         return False
-    ext = '.png' if 'png' in ctype else ('.svg' if 'svg' in ctype else ('.gif' if 'gif' in ctype else '.jpg'))
     with open(path + ext, 'wb') as f:
         f.write(data)
     return ext
@@ -52,7 +61,9 @@ def blocks_of(segs, prefix):
             i += 1
             path = save_one(seg['img'], '%s-%d' % (prefix, i))
             if path:
-                out.append({'image': path})
+                # 公式（→ ∧ 等）在粉笔是 LaTeX 小图，要跟着文字走，不能当块级插图
+                formula = 'accessories/formulas' in seg['img']
+                out.append({'image': path, 'inline': True} if formula else {'image': path})
         elif seg.get('text'):
             out.append({'text': seg['text']})
     return out

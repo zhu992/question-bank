@@ -712,6 +712,15 @@ a {
   pointer-events: auto;
 }
 
+.answer-pop__formula {
+  display: inline-block;
+  height: 1.15em;
+  width: auto;
+  max-width: 100%;
+  margin: 0 1px;
+  vertical-align: -0.24em;
+}
+
 .answer-pop__fig {
   display: block;
   width: 100%;

@@ -11,7 +11,10 @@ export interface QuestionOption {
 }
 
 /** 解析里的图文片段：文字或图片（公式、示意图），按原顺序排布 */
-export type AnalysisBlock = { text: string } | { image: string }
+export type AnalysisBlock =
+  | { text: string }
+  /** inline：行内公式（粉笔把 LaTeX 渲成小图），跟文字排在同一行 */
+  | { image: string; inline?: boolean }
 
 /** 材料里的数据表格（资料分析常用） */
 export interface DataTable {

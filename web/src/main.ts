@@ -111,6 +111,35 @@ function toast(message: string): void {
 /* ---------- 渲染片段 ---------- */
 
 /** 每个小问 / 独立题各自的答案浮层：鼠标悬停、键盘聚焦、点击都能展开 */
+/* ---------- 渲染：解析（文字 / 行内公式 / 块级插图，按原顺序） ---------- */
+
+function renderAnalysisBlocks(blocks: AnalysisBlock[]): string {
+  const parts: string[] = []
+  let flow: string[] = []
+  // 行内公式和文字属于同一段，攒到一段里一起输出；块级插图则单独成图
+  const flush = (): void => {
+    if (flow.length === 0) return
+    parts.push(`<p class="answer-pop__analysis">${flow.join('')}</p>`)
+    flow = []
+  }
+  for (const block of blocks) {
+    if ('text' in block) {
+      if (block.text) flow.push(escapeHtml(block.text).replace(/\n/g, '<br>'))
+    } else if (block.inline) {
+      flow.push(
+        `<img class="answer-pop__formula" src="${BASE}${escapeHtml(block.image)}" alt="公式" loading="lazy">`,
+      )
+    } else {
+      flush()
+      parts.push(
+        `<img class="answer-pop__fig" src="${BASE}${escapeHtml(block.image)}" alt="解析配图" loading="lazy">`,
+      )
+    }
+  }
+  flush()
+  return parts.join('')
+}
+
 function renderAnswerHint(
   hintId: string,
   answer: string[],
@@ -120,12 +149,8 @@ function renderAnswerHint(
   const answerText = answer.length > 0 ? answer.join('、') : '暂无'
   // 有了图文片段就按原顺序排（公式 / 示意图插在原位），否则退回整段纯文本
   const analysisHtml = blocks && blocks.length > 0
-    ? blocks
-        .map((block) => ('text' in block
-          ? (block.text ? `<span class="answer-pop__analysis">${escapeHtml(block.text)}</span>` : '')
-          : `<img class="answer-pop__fig" src="${BASE}${escapeHtml(block.image)}" alt="解析配图" loading="lazy">`))
-        .join('')
-    : (analysis ? `<span class="answer-pop__analysis">${escapeHtml(analysis)}</span>` : '')
+    ? renderAnalysisBlocks(blocks)
+    : (analysis ? `<p class="answer-pop__analysis">${escapeHtml(analysis)}</p>` : '')
   return `
     <div class="answer-hint">
       <button

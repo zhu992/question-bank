@@ -849,25 +849,29 @@
           "text": "本题考查科技常识。\nA项错误，轮椅冰壶运动中冰壶在冰面减速滑行，是因为其受到与运动方向相反的滑动摩擦力作用，滑动摩擦力阻碍其运动并不断消耗动能，而非“其不再受向前的推力”。根据牛顿第一定律，运动的物体不受外力时保持匀速直线运动，若冰面无摩擦，冰壶失去推力后仍会继续匀速滑行。\nB项正确，越野滑雪运动员从坡顶滑下（不计摩擦阻力）时，只有重力做功，支持力方向始终与速度方向垂直而不做功，也没有摩擦力等非保守力做功，机械能没有损失。此过程中重力势能不断转化为动能，动能与势能之和保持不变，机械能守恒。\nC项错误，无论速度多大，滑动摩擦力大小均不变。越野滑雪运动员在水平雪道匀速滑行时，根据公式"
         },
         {
-          "image": "img/xingce-mock-gk2027-43-xzzf/q28-ana-1.png"
+          "image": "img/xingce-mock-gk2027-43-xzzf/q28-ana-1.png",
+          "inline": true
         },
         {
           "text": "，可知滑动摩擦力f的大小由动摩擦因数"
         },
         {
-          "image": "img/xingce-mock-gk2027-43-xzzf/q28-ana-2.png"
+          "image": "img/xingce-mock-gk2027-43-xzzf/q28-ana-2.png",
+          "inline": true
         },
         {
           "text": "和支持力N决定，在水平雪道上支持力N等于运动员所受重力，"
         },
         {
-          "image": "img/xingce-mock-gk2027-43-xzzf/q28-ana-3.png"
+          "image": "img/xingce-mock-gk2027-43-xzzf/q28-ana-3.png",
+          "inline": true
         },
         {
           "text": "为常数，二者均与滑行速度无关。\nD项错误，子弹射程由初速度和时间共同决定，并非“只由初速度决定”。子弹近似做平抛运动，若忽略空气阻力，则竖直方向上做自由落体运动，水平方向上做匀速直线运动。子弹射程即水平方向上匀速直线运动的距离，根据公式S=v×t可知，子弹射程不只是由初速度决定，其中，子弹飞行时间等于竖直方向上做自由落体运动的时间，根据公式"
         },
         {
-          "image": "img/xingce-mock-gk2027-43-xzzf/q28-ana-4.png"
+          "image": "img/xingce-mock-gk2027-43-xzzf/q28-ana-4.png",
+          "inline": true
         },
         {
           "text": "可知，自由落体运动的时间由子弹下落高度决定。\n故正确答案为B。"
@@ -1058,7 +1062,8 @@
           "text": "本题考查地理国情。\nA项错误，选项中关于茶树原产地、传入路径的表述，与史实和科学结论完全不符。世界茶树的原产地是我国西南地区的云南、贵州、四川一带，这是国内外植物学界、茶学界公认的结论，我国也是世界上最早利用茶叶、人工栽培茶树的国家，茶树种植历史已有数千年。\nB项错误，黄河流域以北不具备茶树大面积商品化种植的条件。茶树喜温喜湿、耐阴畏寒，适宜生长在年平均气温"
         },
         {
-          "image": "img/xingce-mock-gk2027-43-xzzf/q34-ana-1.png"
+          "image": "img/xingce-mock-gk2027-43-xzzf/q34-ana-1.png",
+          "inline": true
         },
         {
           "text": "以上、无霜期长、降水充沛的酸性土壤环境中，我国茶叶的核心主产区集中在秦岭-淮河以南的南方地区。黄河流域以北的山东南部仅有零星小范围种植，河北、辽宁受冬季低温、土壤酸碱度等条件限制，仅存在极少量试种。\nC项错误，茶叶发酵程度越高，茶汤苦涩感越弱，而非越强。茶叶的核心品类通常以发酵程度划分，但茶汤的原生苦涩感主要来自茶叶中的茶多酚物质，发酵过程会让茶多酚发生氧化转化，发酵程度越高，茶多酚的留存含量越低，茶汤的苦涩感越弱、口感越醇和。不发酵的绿茶茶多酚留存最高，苦涩感最为突出，全发酵的红茶、后发酵的普洱茶苦涩感大幅降低。\nD项正确，从植物学分类来看，用于制茶的茶树、观赏用的茶花、榨油用的油茶，均属于被子植物门山茶科山茶属的植物，三者是同科同属下的不同独立物种。\n故正确答案为D。"
@@ -2002,7 +2007,8 @@
           "text": "A项，根据“但对量子计算和部分高端芯片而言，这种微小差异却可能成为性能的决定性因素”可知，“决定······性能”表述过于绝对，排除；\nB项，根据“而硅-29多一个中子，核自旋为"
         },
         {
-          "image": "img/xingce-mock-gk2027-43-xzzf/q65-ana-1.png"
+          "image": "img/xingce-mock-gk2027-43-xzzf/q65-ana-1.png",
+          "inline": true
         },
         {
           "text": "······会产生微弱磁场”可知，“硅-28”偷换概念，排除；\nC项，根据“硅元素本身由三种稳定同位素组成······它们的化学性质几乎完全相同”可知，表述正确，当选；\nD项，根据“但在自然界中，它几乎不以单质形式存在”可知，与文意相悖，排除。\n故正确答案为C。\n【文段出处】《地壳里到处都是硅，为什么高纯的这么难搞？》"
@@ -2046,37 +2052,43 @@
           "text": "方法一：设每箱水果的进价为x元，则销售前20箱水果获得的利润为"
         },
         {
-          "image": "img/xingce-mock-gk2027-43-xzzf/q66-ana-1.png"
+          "image": "img/xingce-mock-gk2027-43-xzzf/q66-ana-1.png",
+          "inline": true
         },
         {
           "text": "元。打8折后销售的20箱水果获得的利润为"
         },
         {
-          "image": "img/xingce-mock-gk2027-43-xzzf/q66-ana-2.png"
+          "image": "img/xingce-mock-gk2027-43-xzzf/q66-ana-2.png",
+          "inline": true
         },
         {
           "text": "元。因销售的后20箱水果获得的利润较前20箱少"
         },
         {
-          "image": "img/xingce-mock-gk2027-43-xzzf/q66-ana-3.png"
+          "image": "img/xingce-mock-gk2027-43-xzzf/q66-ana-3.png",
+          "inline": true
         },
         {
           "text": "，可列式："
         },
         {
-          "image": "img/xingce-mock-gk2027-43-xzzf/q66-ana-4.png"
+          "image": "img/xingce-mock-gk2027-43-xzzf/q66-ana-4.png",
+          "inline": true
         },
         {
           "text": "，解得x=50，即每箱水果的进价为50元。\n方法二：根据题意，打折后每箱水果的售价为80×80%=64元，较打折前少80-64=16元，即销售的后20箱水果获得的利润较前20箱水果少20×16=320元，则打折促销前销售的20箱水果获得的利润为"
         },
         {
-          "image": "img/xingce-mock-gk2027-43-xzzf/q66-ana-5.png"
+          "image": "img/xingce-mock-gk2027-43-xzzf/q66-ana-5.png",
+          "inline": true
         },
         {
           "text": "元，故每箱水果的进价为"
         },
         {
-          "image": "img/xingce-mock-gk2027-43-xzzf/q66-ana-6.png"
+          "image": "img/xingce-mock-gk2027-43-xzzf/q66-ana-6.png",
+          "inline": true
         },
         {
           "text": "元。\n故正确答案为D。"
@@ -2117,7 +2129,8 @@
           "text": "根据男性非党员职工数与女性非党员职工数相同，则男性非党员职工数为"
         },
         {
-          "image": "img/xingce-mock-gk2027-43-xzzf/q67-ana-1.png"
+          "image": "img/xingce-mock-gk2027-43-xzzf/q67-ana-1.png",
+          "inline": true
         },
         {
           "text": "人，男性党员职工有35-23=12人，女性党员职工有23-12=11人。又因新入职6名职工后，男职工增加了4人，则女职工增加了6-4=2人，其中女性非党员职工增加了1人，则女性党员职工增加了1人，故该公司女性党员职工现有11+1=12人。\n故正确答案为B。"
@@ -2188,13 +2201,15 @@
           "text": "根据题意可得：30甲队=12甲队+24乙队，解得"
         },
         {
-          "image": "img/xingce-mock-gk2027-43-xzzf/q69-ana-1.png"
+          "image": "img/xingce-mock-gk2027-43-xzzf/q69-ana-1.png",
+          "inline": true
         },
         {
           "text": "。赋值甲队每天的效率为4，乙队每天的效率为3，则工程总量为30×4=120。设甲、乙两队效率提升后还需x天可完成铺设，可列式："
         },
         {
-          "image": "img/xingce-mock-gk2027-43-xzzf/q69-ana-2.png"
+          "image": "img/xingce-mock-gk2027-43-xzzf/q69-ana-2.png",
+          "inline": true
         },
         {
           "text": "，解得x=8，则这条道路还需8天可完成铺设。\n故正确答案为A。"
@@ -2235,13 +2250,15 @@
           "text": "根据题意，假设物理类招聘人数为x人，则机械类招聘人数为2x人，光学类招聘人数为5x人，电子类招聘人数为"
         },
         {
-          "image": "img/xingce-mock-gk2027-43-xzzf/q70-ana-1.png"
+          "image": "img/xingce-mock-gk2027-43-xzzf/q70-ana-1.png",
+          "inline": true
         },
         {
           "text": "人，因招聘人数应为整数，所以，x应为偶数。机械类招聘人数比物理类多2x-x=x人，因x为偶数，排除A项；根据总共招聘400多名博士，可列式：400<7.5x+5x+2x+x<500，解得"
         },
         {
-          "image": "img/xingce-mock-gk2027-43-xzzf/q70-ana-2.png"
+          "image": "img/xingce-mock-gk2027-43-xzzf/q70-ana-2.png",
+          "inline": true
         },
         {
           "text": "，只有B项符合。\n故正确答案为B。"
@@ -2286,31 +2303,36 @@
           "text": "小明、小华分别抽题进行作答，两人互不影响。分析小明的抽题作答情况：小明需从3题中随机抽取2题进行作答，情况数有3种，分别为（1、2）、（1、3）、（2、3），抽到（1、2）的概率为"
         },
         {
-          "image": "img/xingce-mock-gk2027-43-xzzf/q71-ana-1.png"
+          "image": "img/xingce-mock-gk2027-43-xzzf/q71-ana-1.png",
+          "inline": true
         },
         {
           "text": "，只答对第1题的概率为50%×（1-40%）=30%；抽到（1、3）的概率为"
         },
         {
-          "image": "img/xingce-mock-gk2027-43-xzzf/q71-ana-2.png"
+          "image": "img/xingce-mock-gk2027-43-xzzf/q71-ana-2.png",
+          "inline": true
         },
         {
           "text": "，只答对第1题的概率为50%×（1-60%）=20%，则小明只答对第1题的概率为"
         },
         {
-          "image": "img/xingce-mock-gk2027-43-xzzf/q71-ana-3.png"
+          "image": "img/xingce-mock-gk2027-43-xzzf/q71-ana-3.png",
+          "inline": true
         },
         {
           "text": "。同理，小华只答对第1题的概率也为"
         },
         {
-          "image": "img/xingce-mock-gk2027-43-xzzf/q71-ana-4.png"
+          "image": "img/xingce-mock-gk2027-43-xzzf/q71-ana-4.png",
+          "inline": true
         },
         {
           "text": "，则最终两人均只答对第1题的概率为"
         },
         {
-          "image": "img/xingce-mock-gk2027-43-xzzf/q71-ana-5.png"
+          "image": "img/xingce-mock-gk2027-43-xzzf/q71-ana-5.png",
+          "inline": true
         },
         {
           "text": "。\n故正确答案为D。"
@@ -2350,25 +2372,29 @@
           "text": "赋值按照1：1：1的比例进行混合时，三种酒精溶液的量均为1，根据公式：浓度"
         },
         {
-          "image": "img/xingce-mock-gk2027-43-xzzf/q72-ana-1.png"
+          "image": "img/xingce-mock-gk2027-43-xzzf/q72-ana-1.png",
+          "inline": true
         },
         {
           "text": "，可得"
         },
         {
-          "image": "img/xingce-mock-gk2027-43-xzzf/q72-ana-2.png"
+          "image": "img/xingce-mock-gk2027-43-xzzf/q72-ana-2.png",
+          "inline": true
         },
         {
           "text": "，化简可得a+b=70······①；赋值按照2：3：5的比例进行混合时，三种酒精溶液的量分别为2、3和5，可得"
         },
         {
-          "image": "img/xingce-mock-gk2027-43-xzzf/q72-ana-3.png"
+          "image": "img/xingce-mock-gk2027-43-xzzf/q72-ana-3.png",
+          "inline": true
         },
         {
           "text": "，化简可得3a+5b=290······②，联立①②两式，解得a=30，b=40。赋值浓度为a%和b%的酒精溶液按照3：2的比例进行混合时，两种酒精溶液的量分别为3和2，则题干所求为"
         },
         {
-          "image": "img/xingce-mock-gk2027-43-xzzf/q72-ana-4.png"
+          "image": "img/xingce-mock-gk2027-43-xzzf/q72-ana-4.png",
+          "inline": true
         },
         {
           "text": "。\n故正确答案为B。"
@@ -2409,13 +2435,15 @@
           "text": "因有两排车位，需分情况进行讨论：\n若这2辆车都停放在前一排，只能停放在3号和4号车位上，2辆车左右相邻，不符合题干要求；\n若这2辆车都停放在后一排，其中1辆车停放在4号车位上，另1辆车停放在1号或2号车位上，情况数为"
         },
         {
-          "image": "img/xingce-mock-gk2027-43-xzzf/q73-ana-1.png"
+          "image": "img/xingce-mock-gk2027-43-xzzf/q73-ana-1.png",
+          "inline": true
         },
         {
           "text": "种；\n若这2辆车停放在不同排，前一排有2个空位，后一排有3个空位，情况数为"
         },
         {
-          "image": "img/xingce-mock-gk2027-43-xzzf/q73-ana-2.png"
+          "image": "img/xingce-mock-gk2027-43-xzzf/q73-ana-2.png",
+          "inline": true
         },
         {
           "text": "种。\n分类用加法，则这2辆车停放的位置左右不相邻的方案共有4+12=16种。\n故正确答案为D。"
@@ -2455,7 +2483,8 @@
           "text": "设5年前小明年龄为x岁，则父亲年龄为（x+12n）岁，母亲年龄为（x+12n+2）岁。根据“5年前父母年龄之和为小明的7倍”，可列方程：7x=x+12n+x+12n+2，化简可得5x=24n+2。分情况讨论如下：\n当n=1时，父亲比小明大12岁，与实际不符，排除；\n当n=2时，x=10，即5年前（2020年）小明年龄为10岁。则5年后（2030年）小明年龄为10+5+5=20岁，弟弟年龄为"
         },
         {
-          "image": "img/xingce-mock-gk2027-43-xzzf/q74-ana-1.png"
+          "image": "img/xingce-mock-gk2027-43-xzzf/q74-ana-1.png",
+          "inline": true
         },
         {
           "text": "岁。那么今年（2025年）小明年龄为20-5=15岁，弟弟年龄为10-5=5岁，父母的年龄和为7x+5+5=7×10+10=80岁，一家四口的年龄之和为5+15+80=100岁，对应A项。\n故正确答案为A。"
@@ -2496,25 +2525,29 @@
           "text": "设乙罐的底面半径为r，高为2h，根据题意，结合“圆的周长之比等于半径之比”可知，甲罐的底面半径为2r，高为2h×1.5=3h；加料斗斗口的直径为r，半径为0.5r，高为2h×0.5=h。\n根据公式："
         },
         {
-          "image": "img/xingce-mock-gk2027-43-xzzf/q75-ana-1.png"
+          "image": "img/xingce-mock-gk2027-43-xzzf/q75-ana-1.png",
+          "inline": true
         },
         {
           "text": "，"
         },
         {
-          "image": "img/xingce-mock-gk2027-43-xzzf/q75-ana-2.png"
+          "image": "img/xingce-mock-gk2027-43-xzzf/q75-ana-2.png",
+          "inline": true
         },
         {
           "text": "，则甲罐容积是乙罐的"
         },
         {
-          "image": "img/xingce-mock-gk2027-43-xzzf/q75-ana-3.png"
+          "image": "img/xingce-mock-gk2027-43-xzzf/q75-ana-3.png",
+          "inline": true
         },
         {
           "text": "倍，乙罐容积是加料斗的"
         },
         {
-          "image": "img/xingce-mock-gk2027-43-xzzf/q75-ana-4.png"
+          "image": "img/xingce-mock-gk2027-43-xzzf/q75-ana-4.png",
+          "inline": true
         },
         {
           "text": "倍，故甲罐容积是加料斗的6×24=144倍。将甲罐的药液先倒满乙罐，需用去24个加料斗的量，剩余的药液还能装满144-24=120个加料斗。\n故正确答案为C。"
@@ -3519,6 +3552,117 @@
         "A"
       ],
       "analysis": "第一步：翻译题干。\n\n①建设社会主义现代化强国科技自立自强；\n\n②在大变局中把握主动而行稳致远加强科技创新 且 推进科技自立自强；\n\n③加强科技创新 且 推进科技自立自强在未来发展中抓住先机 且 在未来发展中占领制高点；\n\n④科技自立自强深入实施创新驱动发展战略。\n\n将②③串联可得：⑤在大变局中把握主动而行稳致远加强科技创新 且 推进科技自立自强在未来发展中抓住先机 且 在未来发展中占领制高点；\n\n将①④串联可得：⑥建设社会主义现代化强国科技自立自强深入实施创新驱动发展战略。\n\n第二步：逐一分析选项。\n\nA项：翻译为：在未来发展中抓住先机在大变局中把握主动而行稳致远，是对⑤中箭头后方“且”关系中的一项进行否定，此时“且”关系为假，是对⑤的否后，根据“否后必否前”，可以推出，当选；\n\nB项：翻译为：在大变局中把握主动而行稳致远加强科技创新，是对⑤的否前，否前得不到确定性的结论，无法推出，排除；\n\nC项：翻译为：建设社会主义现代化强国科技自立自强 且 在未来发展中占领制高点，“建设社会主义现代化强国”和“在未来发展中占领制高点”之间无法建立联系，无法推出，排除；\n\nD项：翻译为：深入实施创新驱动发展战略加强科技创新 且 推进科技自立自强，“深入实施创新驱动发展战略”和“加强科技创新”之间无法建立联系，无法推出，排除。\n\n故正确答案为A。",
+      "analysisBlocks": [
+        {
+          "text": "第一步：翻译题干。\n①建设社会主义现代化强国"
+        },
+        {
+          "image": "img/xingce-mock-gk2027-43-xzzf/q105-ana-1.png",
+          "inline": true
+        },
+        {
+          "text": "科技自立自强；\n②在大变局中把握主动而行稳致远"
+        },
+        {
+          "image": "img/xingce-mock-gk2027-43-xzzf/q105-ana-2.png",
+          "inline": true
+        },
+        {
+          "text": "加强科技创新 且 推进科技自立自强；\n③加强科技创新 且 推进科技自立自强"
+        },
+        {
+          "image": "img/xingce-mock-gk2027-43-xzzf/q105-ana-3.png",
+          "inline": true
+        },
+        {
+          "text": "在未来发展中抓住先机 且 在未来发展中占领制高点；\n④科技自立自强"
+        },
+        {
+          "image": "img/xingce-mock-gk2027-43-xzzf/q105-ana-4.png",
+          "inline": true
+        },
+        {
+          "text": "深入实施创新驱动发展战略。\n将②③串联可得：⑤在大变局中把握主动而行稳致远"
+        },
+        {
+          "image": "img/xingce-mock-gk2027-43-xzzf/q105-ana-5.png",
+          "inline": true
+        },
+        {
+          "text": "加强科技创新 且 推进科技自立自强"
+        },
+        {
+          "image": "img/xingce-mock-gk2027-43-xzzf/q105-ana-6.png",
+          "inline": true
+        },
+        {
+          "text": "在未来发展中抓住先机 且 在未来发展中占领制高点；\n将①④串联可得：⑥建设社会主义现代化强国"
+        },
+        {
+          "image": "img/xingce-mock-gk2027-43-xzzf/q105-ana-7.png",
+          "inline": true
+        },
+        {
+          "text": "科技自立自强"
+        },
+        {
+          "image": "img/xingce-mock-gk2027-43-xzzf/q105-ana-8.png",
+          "inline": true
+        },
+        {
+          "text": "深入实施创新驱动发展战略。\n第二步：逐一分析选项。\nA项：翻译为："
+        },
+        {
+          "image": "img/xingce-mock-gk2027-43-xzzf/q105-ana-9.png",
+          "inline": true
+        },
+        {
+          "text": "在未来发展中抓住先机"
+        },
+        {
+          "image": "img/xingce-mock-gk2027-43-xzzf/q105-ana-10.png",
+          "inline": true
+        },
+        {
+          "image": "img/xingce-mock-gk2027-43-xzzf/q105-ana-11.png",
+          "inline": true
+        },
+        {
+          "text": "在大变局中把握主动而行稳致远，是对⑤中箭头后方“且”关系中的一项进行否定，此时“且”关系为假，是对⑤的否后，根据“否后必否前”，可以推出，当选；\nB项：翻译为："
+        },
+        {
+          "image": "img/xingce-mock-gk2027-43-xzzf/q105-ana-12.png",
+          "inline": true
+        },
+        {
+          "text": "在大变局中把握主动而行稳致远"
+        },
+        {
+          "image": "img/xingce-mock-gk2027-43-xzzf/q105-ana-13.png",
+          "inline": true
+        },
+        {
+          "image": "img/xingce-mock-gk2027-43-xzzf/q105-ana-14.png",
+          "inline": true
+        },
+        {
+          "text": "加强科技创新，是对⑤的否前，否前得不到确定性的结论，无法推出，排除；\nC项：翻译为：建设社会主义现代化强国"
+        },
+        {
+          "image": "img/xingce-mock-gk2027-43-xzzf/q105-ana-15.png",
+          "inline": true
+        },
+        {
+          "text": "科技自立自强 且 在未来发展中占领制高点，“建设社会主义现代化强国”和“在未来发展中占领制高点”之间无法建立联系，无法推出，排除；\nD项：翻译为：深入实施创新驱动发展战略"
+        },
+        {
+          "image": "img/xingce-mock-gk2027-43-xzzf/q105-ana-16.png",
+          "inline": true
+        },
+        {
+          "text": "加强科技创新 且 推进科技自立自强，“深入实施创新驱动发展战略”和“加强科技创新”之间无法建立联系，无法推出，排除。\n故正确答案为A。"
+        }
+      ],
       "source": "2026下半年省考第三十五季行测模考大赛（上海卷）第72题"
     },
     {
@@ -3551,6 +3695,18 @@
             "C"
           ],
           "analysis": "第一步：分析题干条件。\n\n（1）赵和吴所在项目的人数不同；\n\n（2）钱参加社区服务李参加乡村调研 且 周参加企业实习；\n\n（3）参加企业实习的有2人，孙没有参加该项目；\n\n（4）参加乡村调研的人数少于社区服务；\n\n（5）每名学生只参加1个项目，每个项目均有1-2名学生参加。\n\n第二步：根据题干条件进行推理。\n\n本题题干信息确定，选项信息充分，优先考虑排除法。\n\n根据条件（1）可知，赵和吴所在项目的人数不同，排除B项；\n\n根据条件（3）可知，孙没有参加企业实习项目，排除D项；\n\n根据条件（4）可知，参加乡村调研的人数少于社区服务，排除A项。\n\n经验证，C项满足题干所有条件，当选。\n\n故正确答案为C。",
+          "analysisBlocks": [
+            {
+              "text": "第一步：分析题干条件。\n（1）赵和吴所在项目的人数不同；\n（2）钱参加社区服务"
+            },
+            {
+              "image": "img/xingce-mock-gk2027-43-xzzf/q106-ana-1.png",
+              "inline": true
+            },
+            {
+              "text": "李参加乡村调研 且 周参加企业实习；\n（3）参加企业实习的有2人，孙没有参加该项目；\n（4）参加乡村调研的人数少于社区服务；\n（5）每名学生只参加1个项目，每个项目均有1-2名学生参加。\n第二步：根据题干条件进行推理。\n本题题干信息确定，选项信息充分，优先考虑排除法。\n根据条件（1）可知，赵和吴所在项目的人数不同，排除B项；\n根据条件（3）可知，孙没有参加企业实习项目，排除D项；\n根据条件（4）可知，参加乡村调研的人数少于社区服务，排除A项。\n经验证，C项满足题干所有条件，当选。\n故正确答案为C。"
+            }
+          ],
           "difficulty": 1
         },
         {
@@ -3581,6 +3737,10 @@
           "analysisBlocks": [
             {
               "text": "第一步：分析题干条件。\n（1）赵和吴所在项目的人数不同；\n（2）钱参加社区服务"
+            },
+            {
+              "image": "img/xingce-mock-gk2027-43-xzzf/q107-ana-1.png",
+              "inline": true
             },
             {
               "text": "李参加乡村调研 且 周参加企业实习；\n（3）参加企业实习的有2人，孙没有参加该项目；\n（4）参加乡村调研的人数少于社区服务；\n（5）每名学生只参加1个项目，每个项目均有1-2名学生参加；\n（6）钱参加社区服务。\n第二步：根据题干条件进行推理。\n根据条件（6）可知，钱参加社区服务项目；结合条件（2）可知，李参加乡村调研项目、周参加企业实习项目；\n根据条件（4）（5）可知，1人参加乡村调研项目，2人参加社区服务项目；结合条件（3）可知，2人参加企业实习项目，1人参加公益宣传项目；\n根据条件（1）可知，赵、吴中有1人参加公益宣传项目，另1人参加社区服务或企业实习项目；结合条件（3）可知，孙没有参加企业实习项目，则孙参加社区服务项目，对应B项。"
@@ -3624,6 +3784,10 @@
               "text": "第一步：分析题干条件。\n（1）赵和吴所在项目的人数不同；\n（2）钱参加社区服务"
             },
             {
+              "image": "img/xingce-mock-gk2027-43-xzzf/q108-ana-1.png",
+              "inline": true
+            },
+            {
               "text": "李参加乡村调研 且 周参加企业实习；\n（3）参加企业实习的有2人，孙没有参加该项目；\n（4）参加乡村调研的人数少于社区服务；\n（5）每名学生只参加1个项目，每个项目均有1-2名学生参加；\n（6）周参加乡村调研。\n第二步：根据题干条件进行推理。\n根据本材料第2小题可知，1人参加乡村调研项目，2人参加社区服务项目，2人参加企业实习项目，1人参加公益宣传项目。\n根据条件（6）可知，周参加乡村调研项目，则李不能参加乡村调研项目，是对条件（2）的否后，根据否后必否前可知，钱不参加社区服务项目；结合条件（1）可知，赵、吴中有1人参加公益宣传项目，另1人参加社区服务或企业实习项目，则钱只能参加企业实习项目，对应D项。"
             },
             {
@@ -3663,6 +3827,10 @@
           "analysisBlocks": [
             {
               "text": "第一步：分析题干条件。\n（1）赵和吴所在项目的人数不同；\n（2）钱参加社区服务"
+            },
+            {
+              "image": "img/xingce-mock-gk2027-43-xzzf/q109-ana-1.png",
+              "inline": true
             },
             {
               "text": "李参加乡村调研 且 周参加企业实习；\n（3）参加企业实习的有2人，孙没有参加该项目；\n（4）参加乡村调研的人数少于社区服务；\n（5）每名学生只参加1个项目，每个项目均有1-2名学生参加；\n（6）赵参加企业实习。\n第二步：根据题干条件进行推理。\n根据本材料第2小题可知，1人参加乡村调研项目，2人参加社区服务项目，2人参加企业实习项目，1人参加公益宣传项目。\n本题提问方式为“不可能”，优先使用代入法。\n代入A项：若孙参加社区服务项目，吴参加乡村调研项目，则李不参加乡村调研项目，是对条件（2）的否后，根据否后必否前可知，钱不参加社区服务项目，则钱参加企业实习或公益宣传项目；结合条件（6）可知，赵参加企业实习项目，此时李、周中有1人参加社区服务项目，另1人参加企业实习或公益宣传项目，满足题干所有条件，该项可能为真，具体情况如下表所示，排除；"
@@ -3722,6 +3890,10 @@
           "analysisBlocks": [
             {
               "text": "第一步：分析题干条件。\n（1）赵和吴所在项目的人数不同；\n（2）钱参加社区服务"
+            },
+            {
+              "image": "img/xingce-mock-gk2027-43-xzzf/q110-ana-1.png",
+              "inline": true
             },
             {
               "text": "李参加乡村调研 且 周参加企业实习；\n（3）参加企业实习的有2人，孙没有参加该项目；\n（4）参加乡村调研的人数少于社区服务；\n（5）每名学生只参加1个项目，每个项目均有1-2名学生参加；\n（6）赵、李参加同一个项目。\n第二步：根据题干条件进行推理。\n根据本材料第2小题可知，1人参加乡村调研项目，2人参加社区服务项目，2人参加企业实习项目，1人参加公益宣传项目。\n此时没有确定信息，可从条件（6）入手进行假设。\n假设情况一：赵、李参加社区服务项目。\n根据条件（1）可知，吴参加乡村调研或公益宣传项目；结合条件（3）可知，孙不参加企业实习项目，则钱和周参加企业实习项目，孙参加乡村调研或公益宣传项目。总计有2种情况，如下表所示："
@@ -3810,31 +3982,36 @@
               "text": "根据题干“2025年6月······占······比重最低的是”，结合材料时间为2025年6月和1-6月，可判定本题为现期比重问题。定位统计表可知2025年6月和1-6月北京市接待外国及各地区入境游客量。根据公式：比重"
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q112-ana-1.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q112-ana-1.png",
+              "inline": true
             },
             {
               "text": "，则2025年6月北京市接待表中所列外国及地区入境游客量占1-6月入境游客量的比重分别为：中国台湾，"
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q112-ana-2.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q112-ana-2.png",
+              "inline": true
             },
             {
               "text": "；中国澳门，"
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q112-ana-3.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q112-ana-3.png",
+              "inline": true
             },
             {
               "text": "；中国香港，"
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q112-ana-4.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q112-ana-4.png",
+              "inline": true
             },
             {
               "text": "；外国，"
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q112-ana-5.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q112-ana-5.png",
+              "inline": true
             },
             {
               "text": "。比较可知，占比最低的是中国香港。\n故正确答案为C。"
@@ -3873,40 +4050,49 @@
               "text": "根据题干“2025年1-6月······约是······的多少倍”，结合材料时间为2025年1-6月，可判定本题为现期倍数问题。定位统计表可得：2025年1-6月北京市接待外国入境游客量2043071人次，同比增长51.2%；接待中国香港入境游客量233278人次，同比增长19.7%。根据公式：增长量"
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q113-ana-1.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q113-ana-1.png",
+              "inline": true
             },
             {
               "text": "，则2025年1-6月北京市接待外国入境游客量同比增量为"
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q113-ana-2.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q113-ana-2.png",
+              "inline": true
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q113-ana-3.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q113-ana-3.png",
+              "inline": true
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q113-ana-4.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q113-ana-4.png",
+              "inline": true
             },
             {
               "text": "人次，接待中国香港入境游客量同比增量为"
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q113-ana-5.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q113-ana-5.png",
+              "inline": true
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q113-ana-6.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q113-ana-6.png",
+              "inline": true
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q113-ana-7.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q113-ana-7.png",
+              "inline": true
             },
             {
               "text": "人次，故题干所求为"
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q113-ana-8.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q113-ana-8.png",
+              "inline": true
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q113-ana-9.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q113-ana-9.png",
+              "inline": true
             },
             {
               "text": "倍，与A项最接近。\n故正确答案为A。"
@@ -3945,22 +4131,26 @@
               "text": "根据题干“2025年1-5月，北京市接待入境游客量约同比增长”，结合材料给出2025年6月和1-6月北京市接待入境游客量及同比增速，且选项为百分数，可判定本题为混合增长率问题。定位统计表可得：2025年6月北京市接待入境游客量496440人次，同比增长30.9%；2025年1-6月北京市接待入境游客量2467397人次，同比增长48.8%。根据混合增长率口诀“混合后居中但不正中”可得，"
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q114-ana-1.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q114-ana-1.png",
+              "inline": true
             },
             {
               "text": "，排除A、B两项。2025年1-5月北京市接待入境游客量为2467397-496440=1970957人次，根据线段法“距离与量成反比（一般用现期量代替基期量计算）”可列式："
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q114-ana-2.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q114-ana-2.png",
+              "inline": true
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q114-ana-3.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q114-ana-3.png",
+              "inline": true
             },
             {
               "text": "，解得"
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q114-ana-4.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q114-ana-4.png",
+              "inline": true
             },
             {
               "text": "，与C项最接近。"
@@ -4005,40 +4195,48 @@
               "text": "A项：定位统计表可知2025年6月和1-6月北京市接待外国入境游客量。根据公式：平均数"
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q115-ana-1.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q115-ana-1.png",
+              "inline": true
             },
             {
               "text": "，则2025年1-5月北京市平均每月接待外国入境游客量为"
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q115-ana-2.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q115-ana-2.png",
+              "inline": true
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q115-ana-3.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q115-ana-3.png",
+              "inline": true
             },
             {
               "text": "人次=32.6万人次，并非35万人次，错误；\nB项：定位统计表可知2025年6月北京市接待外国、中国香港入境游客量。根据公式：多几倍=是几倍-1，则2025年6月北京市接待外国入境游客量比中国香港多"
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q115-ana-4.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q115-ana-4.png",
+              "inline": true
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q115-ana-5.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q115-ana-5.png",
+              "inline": true
             },
             {
               "text": "倍<10倍，错误；\nC项：材料并未给出北京市接待美国入境游客量的相关数据，故无法推出，错误；\nD项：定位统计表可知2025年1-6月北京市接待中国澳门入境游客量及同比增速。根据公式：基期量"
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q115-ana-6.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q115-ana-6.png",
+              "inline": true
             },
             {
               "text": "，则2024年1-6月北京市接待中国澳门入境游客量为"
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q115-ana-7.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q115-ana-7.png",
+              "inline": true
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q115-ana-8.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q115-ana-8.png",
+              "inline": true
             },
             {
               "text": "人次，即不到1万人次，正确。\n故正确答案为D。"
@@ -4089,19 +4287,23 @@
               "text": "根据题干“2024年······占······的比重约为”，结合材料时间为2024年，可判定本题为现期比重问题。定位文字材料可得：2024年1-12月全国包装专用设备产量为1632538台；定位统计表可得：2024年1-12月，全国部分省市包装专用设备产量排名前5的为广东（748133台）、广西（626488台）、浙江（62321台）、江苏（47626台）、上海（39455台）。根据公式：比重"
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q116-ana-1.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q116-ana-1.png",
+              "inline": true
             },
             {
               "text": "，则所求为"
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q116-ana-2.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q116-ana-2.png",
+              "inline": true
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q116-ana-3.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q116-ana-3.png",
+              "inline": true
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q116-ana-4.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q116-ana-4.png",
+              "inline": true
             },
             {
               "text": "。\n故正确答案为B。"
@@ -4140,19 +4342,23 @@
               "text": "根据题干“2024年12月······占全年的比重较上年同期”，结合选项为“上升了/下降了+百分点”，可判定本题为两期比重问题。定位统计表可得：2024年12月，山东包装专用设备产量为3583台（A），同比增长21.8%（a）；1-12月产量为34957台（B），同比增长32.0%（b）。根据公式：两期比重差"
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q117-ana-1.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q117-ana-1.png",
+              "inline": true
             },
             {
               "text": "，则所求为"
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q117-ana-2.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q117-ana-2.png",
+              "inline": true
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q117-ana-3.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q117-ana-3.png",
+              "inline": true
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q117-ana-4.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q117-ana-4.png",
+              "inline": true
             },
             {
               "text": "，即下降了不到1个百分点。\n故正确答案为A。"
@@ -4191,28 +4397,34 @@
               "text": "根据题干“若保持2024年同比增量不变，则到哪一年······将首次超过200万台”，可判定本题为现期计算问题。定位统计表可得：2024年1-12月，广东包装专用设备产量为748133台，同比增长75.4%。根据公式：增长量"
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q118-ana-1.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q118-ana-1.png",
+              "inline": true
             },
             {
               "text": "，则2024年广东包装专用设备产量同比增量"
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q118-ana-2.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q118-ana-2.png",
+              "inline": true
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q118-ana-3.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q118-ana-3.png",
+              "inline": true
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q118-ana-4.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q118-ana-4.png",
+              "inline": true
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q118-ana-5.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q118-ana-5.png",
+              "inline": true
             },
             {
               "text": "台"
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q118-ana-6.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q118-ana-6.png",
+              "inline": true
             },
             {
               "text": "万台；根据公式：现期量=基期量+n×增长量，可列式：74.8133+n×32.1>200，解得n>3.9，向上取整，则n至少为4，即到2024+4=2028年广东包装专用设备产量将首次超过200万台。\n故正确答案为D。"
@@ -4251,7 +4463,8 @@
               "text": "根据题干“表中所列省市中，2024年12月······高于前11个月平均水平的有多少个”，结合材料时间为2024年12月和1-12月，可判定本题为现期平均数问题。定位统计表可知2024年12月和1-12月全国部分省市包装专用设备产量。符合题干要求需满足12月产量>1-11月月均产量，即12月产量"
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q119-ana-1.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q119-ana-1.png",
+              "inline": true
             },
             {
               "text": "，化简可得：12月产量×12>1-12月产量。逐一进行分析：\n广东，92979×12>90000×12=1080000台>748133台，符合；\n江苏，4122×12>4000×12=48000台>47626台，符合；\n上海，4268×12>4000×12=48000台>39455台，符合；\n北京，1111×12=1100×12+11×12=13200+132=13332台<14114台，不符合；\n吉林，303×12=300×12+3×12=3600+36=3636台<4770台，不符合；\n山东，3583×12>3000×12=36000台>34957台，符合；\n福建，1234×12<1300×12=15600台<23174台，不符合；\n广西，77804×12>70000×12=840000台>626488台，符合；\n安徽，497×12=500×12-3×12=6000-36=5964台>2955台，符合；\n浙江，6078×12>6000×12=72000台>62321台，符合。\n综上，表中所列省市中2024年12月包装专用设备产量高于前11个月平均水平的有广东、江苏、上海、山东、广西、安徽和浙江，共7个。\n故正确答案为B。"
@@ -4329,7 +4542,8 @@
               "text": "定位文字材料第三段可得：2023年，全国文化核心领域增加值······其中包括六个类别：新闻信息服务增加值为8982亿元；内容创作生产增加值为14989亿元；创意设计服务增加值为9488亿元；文化传播渠道增加值为5631亿元；文化投资运营增加值为514亿元；文化投资休闲服务增加值为2708亿元。则2023年我国文化核心领域增加值为8982+14989+9488+5631+514+2708"
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q121-ana-1.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q121-ana-1.png",
+              "inline": true
             },
             {
               "text": "9000+15000+9500+5600+500+2700=42300亿元=4.23万亿元，在D项范围内。\n故正确答案为D。"
@@ -4368,25 +4582,29 @@
               "text": "根据题干“2023年······同比增速······百分点”，可判定本题为一般增长率问题。定位文字材料第三段可得2023年全国文化相关领域中各类别增加值及其同比增长量。根据公式：增长率"
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q122-ana-1.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q122-ana-1.png",
+              "inline": true
             },
             {
               "text": "，则2023年我国文化相关领域各类别增加值同比增速分别为：\n文化辅助生产和中介服务，"
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q122-ana-2.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q122-ana-2.png",
+              "inline": true
             },
             {
               "text": "；\n文化装备生产，"
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q122-ana-3.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q122-ana-3.png",
+              "inline": true
             },
             {
               "text": "；\n文化消费终端生产，"
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q122-ana-4.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q122-ana-4.png",
+              "inline": true
             },
             {
               "text": "。\n综上，增加值同比增长最快的类别为文化辅助生产和中介服务，最慢的类别为文化装备生产，二者同比增速相差22.0%-（-8.6%）=30.6%，即30.6个百分点。\n故正确答案为C。"
@@ -4425,67 +4643,79 @@
               "text": "方法一：根据题干“2023年······同比增速约为”，结合材料给出2023年我国内容创作生产增加值占GDP的比重及比重变化情况，可判定本题为两期比重问题。定位文字材料第一、三段可得：2023年，全国GDP同比增长7.4%（b）；内容创作生产增加值为14989亿元，占GDP的比重为1.16%（"
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q123-ana-1.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q123-ana-1.png",
+              "inline": true
             },
             {
               "text": "），同比上升0.04个百分点。根据两期比重比较逆运用结论：当a>b时，比重上升，可得2023年我国内容创作生产增加值同比增速大于7.4%，排除C、D两项。根据公式：两期比重差"
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q123-ana-2.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q123-ana-2.png",
+              "inline": true
             },
             {
               "text": "，代入数据可得："
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q123-ana-3.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q123-ana-3.png",
+              "inline": true
             },
             {
               "text": "，解得"
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q123-ana-4.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q123-ana-4.png",
+              "inline": true
             },
             {
               "text": "。\n方法二：根据题干“2023年······同比增速约为”，可判定本题为一般增长率问题。定位文字材料第一、三段可得：2023年，全国GDP同比增长7.4%；内容创作生产增加值为14989亿元，占GDP的比重为1.16%，同比上升0.04个百分点。根据公式：整体"
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q123-ana-5.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q123-ana-5.png",
+              "inline": true
             },
             {
               "text": "、基期量"
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q123-ana-6.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q123-ana-6.png",
+              "inline": true
             },
             {
               "text": "，则2022年我国GDP为"
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q123-ana-7.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q123-ana-7.png",
+              "inline": true
             },
             {
               "text": "亿元。2022年我国内容创作生产增加值占GDP的比重为1.16%-0.04%=1.12%，根据公式：部分=整体×比重，则2022年我国内容创作生产增加值为"
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q123-ana-8.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q123-ana-8.png",
+              "inline": true
             },
             {
               "text": "亿元。根据公式：增长率"
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q123-ana-9.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q123-ana-9.png",
+              "inline": true
             },
             {
               "text": "，则2023年我国内容创作生产增加值同比增速为"
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q123-ana-10.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q123-ana-10.png",
+              "inline": true
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q123-ana-11.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q123-ana-11.png",
+              "inline": true
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q123-ana-12.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q123-ana-12.png",
+              "inline": true
             },
             {
               "text": "，与B项最接近。\n故正确答案为B。"
@@ -4524,19 +4754,23 @@
               "text": "根据题干“2022年······比······约多多少万亿元”，结合材料时间为2023年，可判定本题为基期和差问题。定位文字材料第二段可得：2023年，全国文化服务业增加值为41158亿元，同比增长17.0%；文化制造业增加值为12168亿元，同比下降7.6%。根据公式：基期量"
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q124-ana-1.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q124-ana-1.png",
+              "inline": true
             },
             {
               "text": "，则2022年我国文化服务业增加值比文化制造业增加值多"
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q124-ana-2.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q124-ana-2.png",
+              "inline": true
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q124-ana-3.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q124-ana-3.png",
+              "inline": true
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q124-ana-4.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q124-ana-4.png",
+              "inline": true
             },
             {
               "text": "亿元=2.1万亿元，与A项最接近。\n故正确答案为A。"
@@ -4579,46 +4813,54 @@
               "text": "根据题干“······2022年······占比关系的是”，结合材料时间为2023年，可判定本题为基期比重问题。定位文字材料第一、二段可得：2023年，全国文化及相关产业增加值为59464亿元，同比增加5682亿元。文化服务业增加值为41158亿元，同比增长17.0%；文化制造业增加值为12168亿元，同比下降7.6%；文化批发和零售业增加值为6138亿元，同比增长12.6%。根据公式：基期量=现期量-增长量"
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q125-ana-1.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q125-ana-1.png",
+              "inline": true
             },
             {
               "text": "，则2022年我国文化及相关产业增加值为"
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q125-ana-2.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q125-ana-2.png",
+              "inline": true
             },
             {
               "text": "亿元，文化服务业增加值为"
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q125-ana-3.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q125-ana-3.png",
+              "inline": true
             },
             {
               "text": "亿元。根据公式：比重"
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q125-ana-4.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q125-ana-4.png",
+              "inline": true
             },
             {
               "text": "，则2022年我国文化服务业增加值占文化及相关产业增加值的比重为"
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q125-ana-5.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q125-ana-5.png",
+              "inline": true
             },
             {
               "text": "，排除C项。根据公式：基期倍数"
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q125-ana-6.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q125-ana-6.png",
+              "inline": true
             },
             {
               "text": "，则2022年我国文化制造业增加值是文化批发和零售业增加值的"
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q125-ana-7.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q125-ana-7.png",
+              "inline": true
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q125-ana-8.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q125-ana-8.png",
+              "inline": true
             },
             {
               "text": "倍，排除A、B两项。\n故正确答案为D。"
@@ -4668,31 +4910,37 @@
               "text": "根据题干“2025年9月······较2024年10月约增长”，结合选项为百分数，且材料给出2025年10月中国出口各类镁产品总量环比增速及同比增速，可判定本题为间隔增长率问题。定位文字材料第一段可得：2025年10月，中国出口各类镁产品2.97万吨，环比下降31.6%（"
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q126-ana-1.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q126-ana-1.png",
+              "inline": true
             },
             {
               "text": "），同比下降30.1%（"
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q126-ana-2.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q126-ana-2.png",
+              "inline": true
             },
             {
               "text": "）。根据公式："
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q126-ana-3.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q126-ana-3.png",
+              "inline": true
             },
             {
               "text": "，则2025年9月中国出口各类镁产品总量较2024年10月的增长率"
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q126-ana-4.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q126-ana-4.png",
+              "inline": true
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q126-ana-5.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q126-ana-5.png",
+              "inline": true
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q126-ana-6.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q126-ana-6.png",
+              "inline": true
             },
             {
               "text": "，即约增长2.2%。\n故正确答案为A。"
@@ -4731,31 +4979,36 @@
               "text": "根据题干“2025年10月······出口单价最高”，结合材料时间为2025年10月，可判定本题为现期平均数问题。定位表格材料可得2025年10月中国选项各类镁产品出口量及出口金额。根据公式：出口单价"
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q127-ana-1.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q127-ana-1.png",
+              "inline": true
             },
             {
               "text": "，可得2025年10月中国选项各类镁产品出口单价分别为：镁合金，"
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q127-ana-2.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q127-ana-2.png",
+              "inline": true
             },
             {
               "text": "美元/吨；镁粉，"
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q127-ana-3.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q127-ana-3.png",
+              "inline": true
             },
             {
               "text": "美元/吨；锻轧镁，"
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q127-ana-4.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q127-ana-4.png",
+              "inline": true
             },
             {
               "text": "美元/吨；镁制品，"
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q127-ana-5.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q127-ana-5.png",
+              "inline": true
             },
             {
               "text": "美元/吨。比较可知，锻轧镁出口单价最高。\n故正确答案为C。"
@@ -4794,16 +5047,23 @@
               "text": "根据题干“2025年10月······环比增长约多少万美元”，可判定本题为增长量计算问题。定位文字材料第一段可得：2025年10月，中国各类镁产品出口金额7377万美元，环比增长30.0%。根据公式：增长量"
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q128-ana-1.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q128-ana-1.png",
+              "inline": true
             },
             {
               "text": "，则题干所求"
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q128-ana-3.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q128-ana-2.png",
+              "inline": true
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q128-ana-4.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q128-ana-3.png",
+              "inline": true
+            },
+            {
+              "image": "img/xingce-mock-gk2027-43-xzzf/q128-ana-4.png",
+              "inline": true
             },
             {
               "text": "万美元，与D项最接近。\n故正确答案为D。"
@@ -4842,43 +5102,52 @@
               "text": "根据题干“2025年1-10月······出口单价同比降幅最大的是”，可判定本题为平均数的增长率问题。定位表格材料可得2025年1-10月中国选项各类镁产品出口量同比增速（b）和出口金额同比增速（a）。根据公式：平均数的增长率"
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q129-ana-1.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q129-ana-1.png",
+              "inline": true
             },
             {
               "text": "，则2025年1-10月中国选项各类镁产品出口单价同比增速分别为：\n镁合金，"
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q129-ana-2.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q129-ana-2.png",
+              "inline": true
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q129-ana-3.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q129-ana-3.png",
+              "inline": true
             },
             {
               "text": "；\n镁废碎料，"
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q129-ana-4.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q129-ana-4.png",
+              "inline": true
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q129-ana-5.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q129-ana-5.png",
+              "inline": true
             },
             {
               "text": "；\n锻轧镁，"
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q129-ana-6.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q129-ana-6.png",
+              "inline": true
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q129-ana-7.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q129-ana-7.png",
+              "inline": true
             },
             {
               "text": "；\n镁制品，"
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q129-ana-8.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q129-ana-8.png",
+              "inline": true
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q129-ana-9.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q129-ana-9.png",
+              "inline": true
             },
             {
               "text": "。\n比较可知，出口单价同比降幅最大的是镁废碎料。\n故正确答案为B。"
@@ -4917,25 +5186,29 @@
               "text": "A项：材料仅给出2025年10月中国镁锭出口量与出口金额，并未给出其相应同比增速，故无法判断其同比变化情况，错误；\nB项：定位表格材料可得2025年1-10月中国各类镁产品出口量与出口金额同比增速。根据公式：出口单价"
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q130-ana-1.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q130-ana-1.png",
+              "inline": true
             },
             {
               "text": "，结合两期平均数比较结论：当分子增速>分母增速时，平均数上升。观察发现，表格所列各类镁产品2025年1-10月出口金额同比增速均小于出口量同比增速，故出口单价均低于上年同期，错误；\nC项：定位表格材料可得2025年10月与1-10月中国各类镁产品出口量。根据公式：比重"
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q130-ana-2.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q130-ana-2.png",
+              "inline": true
             },
             {
               "text": "，若比重超过一成，即部分>整体×10%。则符合条件的有：镁合金（0.92>8.21×10%）、镁制品（0.08>0.56×10%），共2类，正确；\nD项：定位文字材料第二段可得：2025年1-10月，中国各类镁产品累计出口金额88490万美元，同比下降19.2%。根据公式：基期量"
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q130-ana-3.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q130-ana-3.png",
+              "inline": true
             },
             {
               "text": "，则2024年1-10月中国各类镁产品累计出口总金额为"
             },
             {
-              "image": "img/xingce-mock-gk2027-43-xzzf/q130-ana-4.png"
+              "image": "img/xingce-mock-gk2027-43-xzzf/q130-ana-4.png",
+              "inline": true
             },
             {
               "text": "亿美元，单位并非亿元，错误。\n故正确答案为C。"
