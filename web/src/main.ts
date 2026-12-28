@@ -388,9 +388,7 @@ function renderPaper(paper: Paper): string {
 
 function renderShell(activePaper: Paper): string {
   // 顶栏居中显示当前套题名，侧栏收起也知道在看哪一套
-  const subjectShort = subjects.find((item) => item.id === activePaper.subject)?.short ?? activePaper.subject
   const kindLabel = activePaper.kind === 'real' ? '真题' : '模考题'
-  const crumb = `${subjectShort} · ${kindLabel}`
   return `
     <div class="shell${navOpen ? ' nav-open' : ''}">
     <header class="topbar">
@@ -405,11 +403,11 @@ function renderShell(activePaper: Paper): string {
           title="${navOpen ? '收起题库目录' : '展开题库目录'}"
           aria-label="${navOpen ? '收起题库目录' : '展开题库目录'}"
         >${ICON.menu}</button>
-        <a class="brand" href="#/" data-home title="公考题库 · ${escapeHtml(crumb)}">
+        <a class="brand" href="#/" data-home title="题库 · ${escapeHtml(kindLabel)}">
           <span class="brand__logo" aria-hidden="true">题</span>
           <span class="brand__text">
-            <strong>公考题库</strong>
-            <small>${escapeHtml(crumb)}</small>
+            <strong>题库</strong>
+            <small>${escapeHtml(kindLabel)}</small>
           </span>
         </a>
         </div>
