@@ -181,15 +181,14 @@ npm run preview   # 预览生产构建
    ```
 
 3. 打开仓库 **Settings → Pages**，把 **Build and deployment → Source** 选为 **GitHub Actions**（不要选 “Deploy from a branch”）。
-4. 进 **Actions** 标签，等 `Deploy web to GitHub Pages` 跑完，访问 <https://zhu992.github.io/question-bank/>。
+4. 进 **Actions** 标签，等 `Deploy web to GitHub Pages` 跑完；站点地址见 **Settings → Pages** 顶部。
 5. 之后每次 `git push` 到 `main` 都会自动重新部署，一般 1–2 分钟生效。
 
 ### 常见问题
 
 - **页面只有标题、没有题目**：这是旧版用 `fetch('/data/...')` 的问题，当前版本已改为构建期静态导入（`import.meta.glob`），不会再出现；若仍异常，按 `Cmd + Shift + R` 清缓存刷新。
-- **资源 404 / 白屏**：确认 `web/vite.config.ts` 的 `base` 是 `/question-bank/`，且 Pages 的 Source 是 GitHub Actions。
-- **本地打开 404**：地址必须带后缀 `/question-bank/`。
-- **自定义域名**：在 Settings → Pages 配置域名后，把 `base` 改为 `/`。
+- **资源 404 / 白屏**：确认 `web/vite.config.ts` 的 `base` 与站点实际部署路径一致（默认 `/`；部署在仓库子路径下时用 `VITE_BASE=/question-bank/` 构建），且 Pages 的 Source 是 GitHub Actions。
+- **本地预览**：`npm run preview` 后访问 `http://localhost:4173/`。
 
 ## 版权声明
 
