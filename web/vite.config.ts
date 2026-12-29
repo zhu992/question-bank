@@ -1,9 +1,8 @@
 import { defineConfig } from 'vite'
 
-// GitHub Pages 项目站点地址为：https://zhu992.github.io/question-bank/
-// 因此 base 必须与仓库名一致（末尾带 /）。
-// 本地开发时访问：http://localhost:5173/question-bank/
-// 若以后绑定自定义域名，或部署到 <user>.github.io 根仓库，把 base 改为 '/'。
+// 站点绑定自定义域名后由域名根目录提供服务，因此 base 为 '/'。
+// 若要在本地模拟 GitHub 默认地址（https://zhu992.github.io/question-bank/），
+// 用 VITE_BASE=/question-bank/ 构建即可。
 export default defineConfig({
-  base: '/question-bank/',
+  base: process.env.VITE_BASE ?? '/',
 })
