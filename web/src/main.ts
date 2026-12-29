@@ -112,6 +112,23 @@ function toast(message: string): void {
 /* ---------- 渲染片段 ---------- */
 
 /** 每个小问 / 独立题各自的答案浮层：鼠标悬停、键盘聚焦、点击都能展开 */
+/* ---------- 解析浮层的折叠状态（记住上次选择） ---------- */
+
+const ANALYSIS_OPEN_KEY = 'qb:ana-open'
+
+let analysisOpen: boolean = localStorage.getItem(ANALYSIS_OPEN_KEY) !== '0'
+
+function setAnalysisOpen(pop: HTMLElement, next: boolean): void {
+  analysisOpen = next
+  localStorage.setItem(ANALYSIS_OPEN_KEY, next ? '1' : '0')
+  pop.classList.toggle('is-collapsed', !next)
+  const fold = pop.querySelector<HTMLElement>('[data-ana-toggle]')
+  if (fold) {
+    fold.setAttribute('aria-expanded', String(next))
+    fold.setAttribute('title', next ? '收起解析' : '展开解析')
+  }
+}
+
 /* ---------- 渲染：解析（文字 / 行内公式 / 块级插图，按原顺序） ---------- */
 
 function renderAnalysisBlocks(blocks: AnalysisBlock[]): string {
@@ -163,10 +180,20 @@ function renderAnswerHint(
         aria-describedby="${hintId}"
         title="答案与解析"
       >${ICON.help}</button>
-      <span role="tooltip" id="${hintId}" class="answer-pop">
-        <span class="answer-pop__label">参考答案</span>
+      <span role="tooltip" id="${hintId}" class="answer-pop${analysisOpen ? '' : ' is-collapsed'}">
+        <span class="answer-pop__head">
+          <span class="answer-pop__label">参考答案</span>
+          <button
+            type="button"
+            class="answer-pop__fold"
+            data-ana-toggle
+            aria-expanded="${analysisOpen}"
+            aria-controls="${hintId}-body"
+            title="${analysisOpen ? '收起解析' : '展开解析'}"
+          ><span>解析</span>${ICON.chevron}</button>
+        </span>
         <span class="answer-pop__answer">${escapeHtml(answerText)}</span>
-        ${analysisHtml}
+        <span class="answer-pop__body" id="${hintId}-body">${analysisHtml}</span>
       </span>
     </div>`
 }
@@ -626,6 +653,14 @@ document.addEventListener('click', (event: MouseEvent) => {
   const target = event.target
   // 图标按钮里是 <svg>，点击落点可能是 SVG 元素，必须按 Element 判断而不是 HTMLElement
   if (!(target instanceof Element)) return
+
+  const anaToggle = target.closest<HTMLElement>('[data-ana-toggle]')
+  if (anaToggle) {
+    const pop = anaToggle.closest<HTMLElement>('.answer-pop')
+    // 现在收起 → 展开；现在展开 → 收起
+    if (pop) setAnalysisOpen(pop, pop.classList.contains('is-collapsed'))
+    return
+  }
 
   const peek = target.closest<HTMLElement>('[data-topbar-peek]')
   if (peek) {
