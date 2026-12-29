@@ -176,7 +176,11 @@ function renderAnswerBlock(
       </div>`
 }
 
-function renderOptions(options: QuestionOption[]): string {
+function renderOptions(
+  options: QuestionOption[],
+  answer: string[] = [],
+  multi = false,
+): string {
   if (options.length === 0) return ''
   const hasFigure = options.some((option) => !!option.image)
   const items = options
@@ -185,13 +189,17 @@ function renderOptions(options: QuestionOption[]): string {
         ? `<span class="option__fig"><img src="${BASE}${escapeHtml(option.image)}" alt="选项 ${escapeHtml(option.key)}" loading="lazy"></span>`
         : `<span class="option__text">${escapeHtml(option.text)}</span>`
       return `
-        <li class="option">
+        <li class="option" data-option="${escapeHtml(option.key)}" role="button" tabindex="0">
           <span class="option__key">${escapeHtml(option.key)}</span>
           ${body}
         </li>`
     })
     .join('')
-  return `<ul class="q__options${hasFigure ? ' q__options--fig' : ''}">${items}</ul>`
+  // data-answers 存正确答案，选项点选后用它做对错比对；data-multi 决定单选还是多选
+  const answers = escapeHtml(answer.join('|'))
+  return `<ul class="q__options${hasFigure ? ' q__options--fig' : ''}" data-answers="${answers}"${
+    multi ? ' data-multi="1"' : ''
+  }>${items}</ul>`
 }
 
 /** 题目 / 材料配图：路径相对 public，拼上 vite base 才能在子路径下正常加载 */
@@ -241,7 +249,7 @@ function renderQuestion(question: Question, no: number, paperId: string): string
       ${renderFigure(question.materialImages, 'q__figs--material')}
       <p class="q__stem">${escapeHtml(question.stem ?? '')}</p>
       ${renderFigure(question.stemImages)}
-      ${renderOptions(question.options ?? [])}
+      ${renderOptions(question.options ?? [], question.answer ?? [], question.type === 'multiple')}
       ${renderAnswerBlock(hintId, question.answer ?? [], question.analysis, question.analysisBlocks)}
     </article>`
 }
@@ -300,7 +308,7 @@ function renderSub(
       </div>
       <p class="q__stem">${escapeHtml(sub.stem)}</p>
       ${renderFigure(sub.stemImages)}
-      ${renderOptions(sub.options)}
+      ${renderOptions(sub.options, sub.answer, type === 'multiple')}
       ${renderAnswerBlock(hintId, sub.answer, sub.analysis, sub.analysisBlocks)}
     </div>`
 }
@@ -580,6 +588,17 @@ function findQuestion(paperId: string, questionId: string): Question | SubQuesti
 
 /* ---------- 交互（事件委托） ---------- */
 
+/** 键盘也能答题：选项聚焦后回车 / 空格等同于点击 */
+document.addEventListener('keydown', (event: KeyboardEvent) => {
+  if (event.key !== 'Enter' && event.key !== ' ') return
+  const target = event.target
+  if (!(target instanceof Element)) return
+  const option = target.closest<HTMLElement>('.option')
+  if (!option) return
+  event.preventDefault()
+  option.click()
+})
+
 document.addEventListener('click', (event: MouseEvent) => {
   const target = event.target
   // 图标按钮里是 <svg>，点击落点可能是 SVG 元素，必须按 Element 判断而不是 HTMLElement
@@ -668,6 +687,47 @@ document.addEventListener('click', (event: MouseEvent) => {
       const label = next ? '收起答案与解析' : '展开答案与解析'
       answerBtn.setAttribute('title', label)
       answerBtn.setAttribute('aria-label', label)
+    }
+    return
+  }
+
+  // 选项：点选后与正确答案比对，正确变绿、错误变红，同时把正确项标绿
+  const optionEl = target.closest<HTMLElement>('.option')
+  if (optionEl) {
+    const list = optionEl.closest<HTMLElement>('.q__options')
+    const key = optionEl.dataset.option
+    if (list && key) {
+      const multi = list.dataset.multi === '1'
+      const answers = (list.dataset.answers ?? '').split('|').filter(Boolean)
+      if (!multi) {
+        // 单选：再点已选的项则取消全部选择；否则只保留当前项
+        const wasPicked = optionEl.classList.contains('is-picked')
+        list.querySelectorAll<HTMLElement>('.option').forEach((item) => {
+          item.classList.remove('is-picked', 'is-right', 'is-wrong')
+          item.removeAttribute('aria-pressed')
+        })
+        if (!wasPicked) {
+          optionEl.classList.add('is-picked')
+          optionEl.setAttribute('aria-pressed', 'true')
+        }
+      } else {
+        optionEl.classList.toggle('is-picked')
+        optionEl.setAttribute('aria-pressed', String(optionEl.classList.contains('is-picked')))
+      }
+
+      // 重新比对：选中的项逐个判对错；选错时把正确项也标绿，方便对照
+      const picked = [...list.querySelectorAll<HTMLElement>('.option.is-picked')]
+      const missedRight = answers.length > 0 && picked.some((item) => !answers.includes(item.dataset.option ?? ''))
+      list.querySelectorAll<HTMLElement>('.option').forEach((item) => {
+        const itemKey = item.dataset.option ?? ''
+        const isPicked = item.classList.contains('is-picked')
+        item.classList.toggle('is-right', isPicked && answers.includes(itemKey))
+        item.classList.toggle(
+          'is-wrong',
+          isPicked && answers.length > 0 && !answers.includes(itemKey),
+        )
+        if (missedRight && answers.includes(itemKey)) item.classList.add('is-right')
+      })
     }
     return
   }

@@ -573,6 +573,74 @@ a {
   color: var(--brand);
 }
 
+/* 可点选：点一下即与答案比对 */
+.option {
+  position: relative;
+  padding-right: 44px;
+  cursor: pointer;
+}
+
+.option[aria-pressed="true"] {
+  background: #f5f8f5;
+}
+
+.option:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: -2px;
+}
+
+/* 选对：整行浅绿 + 序号变绿 */
+.option.is-right {
+  background: #eaf7ef;
+  box-shadow: inset 0 0 0 1px #bfe3cc;
+}
+
+.option.is-right .option__key {
+  border-color: #7cc79b;
+  background: #dff3e6;
+  color: #1f7a4d;
+}
+
+.option.is-right .option__text {
+  color: #1c6b45;
+}
+
+/* 选错：整行浅红 + 序号变红；同时正确答案另标绿，方便对照 */
+.option.is-wrong {
+  background: #fdeeee;
+  box-shadow: inset 0 0 0 1px #f2c8c8;
+}
+
+.option.is-wrong .option__key {
+  border-color: #e6a5a5;
+  background: #fbe1e1;
+  color: #b3383b;
+}
+
+.option.is-wrong .option__text {
+  color: #a8322f;
+}
+
+.option.is-right::after,
+.option.is-wrong::after {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.option.is-right::after {
+  content: "✓";
+  color: #2f9e63;
+}
+
+.option.is-wrong::after {
+  content: "✕";
+  color: #d24b4b;
+}
+
 .option__text {
   font-size: 16.5px;
   line-height: 1.9;
