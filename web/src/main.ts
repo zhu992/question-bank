@@ -515,6 +515,13 @@ function renderShell(activePaper: Paper): string {
         <div class="topbar__right">
           <span class="stat">${papers.length} 套试卷 · ${totalQuestionCount} 道题</span>
           <a class="github-link" href="${GITHUB_URL}" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <button
+            type="button"
+            class="topbar__fold"
+            data-topbar-fold
+            title="收起顶栏"
+            aria-label="收起顶栏"
+          >${ICON.chevron}</button>
         </div>
       </div>
     </header>
@@ -659,6 +666,12 @@ document.addEventListener('click', (event: MouseEvent) => {
     const pop = anaToggle.closest<HTMLElement>('.answer-pop')
     // 现在收起 → 展开；现在展开 → 收起
     if (pop) setAnalysisOpen(pop, pop.classList.contains('is-collapsed'))
+    return
+  }
+
+  const foldBar = target.closest<HTMLElement>('[data-topbar-fold]')
+  if (foldBar) {
+    setTopbarHidden(true)
     return
   }
 

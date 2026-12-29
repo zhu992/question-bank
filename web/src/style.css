@@ -70,6 +70,33 @@ a {
 }
 
 /* 收起后顶部留一个小把手，点一下 / 鼠标碰屏幕最上沿就展开 */
+/* 顶栏右上角的手动收起箭头（自动收起之外，想手动关就点它） */
+.topbar__fold {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.topbar__fold svg {
+  width: 16px;
+  height: 16px;
+  transform: rotate(180deg);
+}
+
+.topbar__fold:hover {
+  color: var(--ink);
+  border-color: var(--line-2);
+  background: var(--surface-tint);
+}
+
 .topbar-peek {
   position: fixed;
   top: 8px;
