@@ -541,7 +541,7 @@ function renderShell(activePaper: Paper): string {
     </div>`
 }
 
-/* ---------- 顶栏：向下滚动自动收起，向上滚动 / 碰顶部 / 点把手再展开 ---------- */
+/* ---------- 顶栏：只按右上角箭头手动收起，点顶部把手展开 ---------- */
 
 let topbarHidden = false
 
@@ -555,29 +555,6 @@ function setTopbarHidden(next: boolean): void {
   syncTopbar()
 }
 
-function attachTopbarAutohide(): void {
-  let lastY = window.scrollY
-  window.addEventListener(
-    'scroll',
-    () => {
-      const y = window.scrollY
-      const dy = y - lastY
-      lastY = y
-      if (y < 80) {
-        setTopbarHidden(false)
-      } else if (dy > 6 && y > 160) {
-        setTopbarHidden(true)
-      } else if (dy < -6) {
-        setTopbarHidden(false)
-      }
-    },
-    { passive: true },
-  )
-  // 鼠标顶到窗口最上沿就展开，不用去找那个把手
-  document.addEventListener('pointermove', (event: PointerEvent) => {
-    if (topbarHidden && event.clientY <= 10) setTopbarHidden(false)
-  })
-}
 
 /* ---------- 启动 ---------- */
 
@@ -653,8 +630,6 @@ document.addEventListener('focusin', (event: Event) => {
   const hint = target?.closest?.('.answer-hint')
   if (hint) placeAnswerPop(hint)
 })
-
-attachTopbarAutohide()
 
 document.addEventListener('click', (event: MouseEvent) => {
   const target = event.target
