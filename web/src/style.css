@@ -792,11 +792,13 @@ a {
 
 .answer-pop__formula {
   display: inline-block;
-  height: 1.2em;
+  /* 公式图按原始尺寸显示（粉笔就是按自然像素贴的），只限制最大高度避免分式过高 */
+  height: auto;
+  max-height: 2.2em;
   width: auto;
   max-width: 100%;
   margin: 0 2px;
-  vertical-align: -0.26em;
+  vertical-align: middle;
 }
 
 .answer-pop__fig {
