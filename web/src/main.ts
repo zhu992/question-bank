@@ -111,24 +111,6 @@ function toast(message: string): void {
 
 /* ---------- 渲染片段 ---------- */
 
-/** 每个小问 / 独立题各自的答案浮层：鼠标悬停、键盘聚焦、点击都能展开 */
-/* ---------- 解析浮层的折叠状态（记住上次选择） ---------- */
-
-const ANALYSIS_OPEN_KEY = 'qb:ana-open'
-
-let analysisOpen: boolean = localStorage.getItem(ANALYSIS_OPEN_KEY) !== '0'
-
-function setAnalysisOpen(pop: HTMLElement, next: boolean): void {
-  analysisOpen = next
-  localStorage.setItem(ANALYSIS_OPEN_KEY, next ? '1' : '0')
-  pop.classList.toggle('is-collapsed', !next)
-  const fold = pop.querySelector<HTMLElement>('[data-ana-toggle]')
-  if (fold) {
-    fold.setAttribute('aria-expanded', String(next))
-    fold.setAttribute('title', next ? '收起解析' : '展开解析')
-  }
-}
-
 /* ---------- 渲染：解析（文字 / 行内公式 / 块级插图，按原顺序） ---------- */
 
 function renderAnalysisBlocks(blocks: AnalysisBlock[]): string {
@@ -137,7 +119,7 @@ function renderAnalysisBlocks(blocks: AnalysisBlock[]): string {
   // 行内公式和文字属于同一段，攒到一段里一起输出；块级插图则单独成图
   const flush = (): void => {
     if (flow.length === 0) return
-    parts.push(`<p class="answer-pop__analysis">${flow.join('')}</p>`)
+    parts.push(`<p class="answer__analysis">${flow.join('')}</p>`)
     flow = []
   }
   for (const block of blocks) {
@@ -145,12 +127,12 @@ function renderAnalysisBlocks(blocks: AnalysisBlock[]): string {
       if (block.text) flow.push(escapeHtml(block.text).replace(/\n/g, '<br>'))
     } else if (block.inline) {
       flow.push(
-        `<img class="answer-pop__formula" src="${BASE}${escapeHtml(block.image)}" alt="公式" loading="lazy">`,
+        `<img class="answer__formula" src="${BASE}${escapeHtml(block.image)}" alt="公式" loading="lazy">`,
       )
     } else {
       flush()
       parts.push(
-        `<img class="answer-pop__fig" src="${BASE}${escapeHtml(block.image)}" alt="解析配图" loading="lazy">`,
+        `<img class="answer__fig" src="${BASE}${escapeHtml(block.image)}" alt="解析配图" loading="lazy">`,
       )
     }
   }
@@ -158,7 +140,22 @@ function renderAnalysisBlocks(blocks: AnalysisBlock[]): string {
   return parts.join('')
 }
 
-function renderAnswerHint(
+/** 每题 / 每小问一个箭头按钮：点一下在题目下方展开答案与解析，再点收起 */
+function renderAnswerToggle(hintId: string): string {
+  return `
+      <button
+        type="button"
+        class="icon-btn icon-btn--answer"
+        data-answer
+        aria-label="展开答案与解析"
+        aria-expanded="false"
+        aria-controls="${hintId}"
+        title="展开答案与解析"
+      >${ICON.chevron}</button>`
+}
+
+/** 答案与解析的内联块，默认隐藏，由上方箭头按钮控制 */
+function renderAnswerBlock(
   hintId: string,
   answer: string[],
   analysis?: string,
@@ -168,34 +165,15 @@ function renderAnswerHint(
   // 有了图文片段就按原顺序排（公式 / 示意图插在原位），否则退回整段纯文本
   const analysisHtml = blocks && blocks.length > 0
     ? renderAnalysisBlocks(blocks)
-    : (analysis ? `<p class="answer-pop__analysis">${escapeHtml(analysis)}</p>` : '')
+    : (analysis ? `<p class="answer__analysis">${escapeHtml(analysis)}</p>` : '')
   return `
-    <div class="answer-hint">
-      <button
-        type="button"
-        class="icon-btn icon-btn--answer"
-        data-answer
-        aria-label="查看答案与解析"
-        aria-expanded="false"
-        aria-describedby="${hintId}"
-        title="答案与解析"
-      >${ICON.help}</button>
-      <span role="tooltip" id="${hintId}" class="answer-pop${analysisOpen ? '' : ' is-collapsed'}">
-        <span class="answer-pop__head">
-          <span class="answer-pop__label">参考答案</span>
-          <button
-            type="button"
-            class="answer-pop__fold"
-            data-ana-toggle
-            aria-expanded="${analysisOpen}"
-            aria-controls="${hintId}-body"
-            title="${analysisOpen ? '收起解析' : '展开解析'}"
-          ><span>解析</span>${ICON.chevron}</button>
-        </span>
-        <span class="answer-pop__answer">${escapeHtml(answerText)}</span>
-        <span class="answer-pop__body" id="${hintId}-body">${analysisHtml}</span>
-      </span>
-    </div>`
+      <div class="answer-block" id="${hintId}" hidden>
+        <div class="answer-block__head">
+          <span class="answer-block__label">参考答案</span>
+          <span class="answer-block__value">${escapeHtml(answerText)}</span>
+        </div>
+        <div class="answer-block__body">${analysisHtml}</div>
+      </div>`
 }
 
 function renderOptions(options: QuestionOption[]): string {
@@ -223,25 +201,6 @@ function renderFigure(images: string[] | undefined, variant = ''): string {
     .map((src) => `<img src="${BASE}${escapeHtml(src)}" alt="题目配图" loading="lazy">`)
     .join('')
   return `<div class="q__figs${variant ? ' ' + variant : ''}">${list}</div>`
-}
-
-/** 答案浮层默认向上弹；上方空间不足（题目贴屏幕顶部）时改向下弹，避免被顶栏/视口裁掉 */
-function placeAnswerPop(hint: Element, attempt = 0): void {
-  const pop = hint.querySelector<HTMLElement>('.answer-pop')
-  if (!pop) return
-  const rect = hint.getBoundingClientRect()
-  const popHeight = pop.offsetHeight || 240
-  const roomAbove = rect.top - 12
-  const need = Math.min(popHeight, window.innerHeight * 0.6)
-  hint.classList.toggle('is-flip', roomAbove < need)
-
-  // 解析里的图片是懒加载的，图出来之后浮层才变高，需要再量一次
-  if (attempt < 3) {
-    pop.querySelectorAll('img').forEach((img) => {
-      if (img.complete) return
-      img.addEventListener('load', () => placeAnswerPop(hint, attempt + 1), { once: true })
-    })
-  }
 }
 
 /* ---------- 渲染：独立题 ---------- */
@@ -275,7 +234,7 @@ function renderQuestion(question: Question, no: number, paperId: string): string
             title="复制题干"
             aria-label="复制题干"
           >${ICON.copy}</button>
-          ${renderAnswerHint(hintId, question.answer ?? [], question.analysis, question.analysisBlocks)}
+          ${renderAnswerToggle(hintId)}
         </div>
       </div>
       ${material}
@@ -283,6 +242,7 @@ function renderQuestion(question: Question, no: number, paperId: string): string
       <p class="q__stem">${escapeHtml(question.stem ?? '')}</p>
       ${renderFigure(question.stemImages)}
       ${renderOptions(question.options ?? [])}
+      ${renderAnswerBlock(hintId, question.answer ?? [], question.analysis, question.analysisBlocks)}
     </article>`
 }
 
@@ -335,12 +295,13 @@ function renderSub(
             title="${isFav ? '取消收藏' : '收藏本问'}"
             aria-label="${isFav ? '取消收藏' : '收藏本问'}"
           >${isFav ? ICON.starOn : ICON.star}</button>
-          ${renderAnswerHint(hintId, sub.answer, sub.analysis, sub.analysisBlocks)}
+          ${renderAnswerToggle(hintId)}
         </div>
       </div>
       <p class="q__stem">${escapeHtml(sub.stem)}</p>
       ${renderFigure(sub.stemImages)}
       ${renderOptions(sub.options)}
+      ${renderAnswerBlock(hintId, sub.answer, sub.analysis, sub.analysisBlocks)}
     </div>`
 }
 
@@ -619,30 +580,10 @@ function findQuestion(paperId: string, questionId: string): Question | SubQuesti
 
 /* ---------- 交互（事件委托） ---------- */
 
-document.addEventListener('pointerover', (event: Event) => {
-  const target = event.target as Element | null
-  const hint = target?.closest?.('.answer-hint')
-  if (hint) placeAnswerPop(hint)
-})
-
-document.addEventListener('focusin', (event: Event) => {
-  const target = event.target as Element | null
-  const hint = target?.closest?.('.answer-hint')
-  if (hint) placeAnswerPop(hint)
-})
-
 document.addEventListener('click', (event: MouseEvent) => {
   const target = event.target
   // 图标按钮里是 <svg>，点击落点可能是 SVG 元素，必须按 Element 判断而不是 HTMLElement
   if (!(target instanceof Element)) return
-
-  const anaToggle = target.closest<HTMLElement>('[data-ana-toggle]')
-  if (anaToggle) {
-    const pop = anaToggle.closest<HTMLElement>('.answer-pop')
-    // 现在收起 → 展开；现在展开 → 收起
-    if (pop) setAnalysisOpen(pop, pop.classList.contains('is-collapsed'))
-    return
-  }
 
   const foldBar = target.closest<HTMLElement>('[data-topbar-fold]')
   if (foldBar) {
@@ -711,14 +652,22 @@ document.addEventListener('click', (event: MouseEvent) => {
     return
   }
 
-  // 答案：点击切换展开（触屏也能用），移开鼠标或点空白处收起
+  // 答案：点箭头在题目下方展开 / 收起
   const answerBtn = target.closest<HTMLElement>('[data-answer]')
   if (answerBtn) {
-    const hint = answerBtn.closest('.answer-hint')
-    if (hint) {
-      const open = hint.classList.toggle('is-open')
-      if (open) placeAnswerPop(hint)
-      answerBtn.setAttribute('aria-expanded', String(open))
+    const blockId = answerBtn.getAttribute('aria-controls')
+    const block = blockId ? document.getElementById(blockId) : null
+    if (block) {
+      const wasHidden = block.hasAttribute('hidden')
+      if (wasHidden) block.removeAttribute('hidden')
+      else block.setAttribute('hidden', '')
+      const next = wasHidden
+      block.classList.toggle('is-open', next)
+      answerBtn.classList.toggle('is-active', next)
+      answerBtn.setAttribute('aria-expanded', String(next))
+      const label = next ? '收起答案与解析' : '展开答案与解析'
+      answerBtn.setAttribute('title', label)
+      answerBtn.setAttribute('aria-label', label)
     }
     return
   }
@@ -762,12 +711,4 @@ document.addEventListener('click', (event: MouseEvent) => {
       .catch(() => toast('浏览器不允许自动复制，请手动选择'))
     return
   }
-
-  // 点空白处收起已展开的答案浮层
-  document.querySelectorAll('.answer-hint.is-open').forEach((hint) => {
-    if (!hint.contains(target)) {
-      hint.classList.remove('is-open')
-      hint.querySelector('[data-answer]')?.setAttribute('aria-expanded', 'false')
-    }
-  })
 })
