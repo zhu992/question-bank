@@ -13,7 +13,6 @@
 - 收藏与复制：星标收藏（存 localStorage，刷新不丢）、一键复制题干与选项。
 - 全站只读一份数据：`web/src/data/papers/*.json`，新增试卷无需改任何代码。
 - **支持题目配图**：题干图 `stemImages`、材料图 `materialImages`、选项图 `option.image`（图形推理的四个选项、资料分析的材料表格都能还原）。图片放在 `web/public/img/<试卷id>/`，JSON 里写相对 `public` 的路径即可。
-- 从粉笔解析页批量导入：见 [`scripts/fenbi-import/`](scripts/fenbi-import/README.md)。
 - **全宽布局**：正文随窗口宽度铺满（仅留 24px 内边距），不再居中留白。
 - **目录可折叠**：顶栏最左侧的 ☰ 按钮收起 / 展开左侧目录，选择状态记在 `localStorage['qb:nav-open']`；窗口宽度 ≤ 920px 时默认收起，选完试卷也会自动收起。
 - **左右分栏在窄屏也保留**：资料分析的两栏布局只在宽度 ≤ 640px（手机竖屏）时才堆叠成单列。
@@ -25,7 +24,7 @@ question-bank/
 ├── .github/workflows/deploy.yml   # 推到 main 自动构建并部署 Pages
 ├── web/                          # Vite + TypeScript 前端
 │   ├── index.html
-│   ├── vite.config.ts            # base: '/question-bank/'（适配 GitHub Pages 子路径）
+│   ├── vite.config.ts            # base 默认 '/'，可用 VITE_BASE 覆盖
 │   └── src/
 │       ├── main.ts               # 渲染与交互
 │       ├── style.css             # 全部样式
@@ -50,7 +49,7 @@ npm install     # 首次
 npm run dev
 ```
 
-浏览器打开：<http://localhost:5173/question-bank/>（路径要带 `/question-bank/`，因为配置了 base）。
+浏览器打开：<http://localhost:5173/>。
 
 ```bash
 npm run build     # 类型检查 + 生产构建，产物在 web/dist
