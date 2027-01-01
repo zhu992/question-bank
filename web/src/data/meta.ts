@@ -10,6 +10,7 @@ import type { KindMeta, SubjectMeta } from '../types'
  */
 export const subjects: SubjectMeta[] = [
   { id: 'xingce', label: '行政职业能力测验', short: '行测' },
+  { id: 'shenlun', label: '申论', short: '申论' },
 ]
 
 /** 分组顺序即显示顺序：真题在上，模考题在下 */

@@ -12,6 +12,7 @@ const TYPE_LABEL: Record<QuestionType, string> = {
   single: '单选题',
   multiple: '多选题',
   judge: '判断题',
+  essay: '主观题',
 }
 
 /** 图标：线性 15px，颜色跟随文字 */
@@ -160,8 +161,11 @@ function renderAnswerBlock(
   answer: string[],
   analysis?: string,
   blocks?: AnalysisBlock[],
+  figures?: string[],
 ): string {
-  const answerText = answer.length > 0 ? answer.join('、') : '暂无'
+  // 申论等主观题没有选项答案，只有参考答案正文，这时不显示「暂无」
+  const answerText = answer.length > 0 ? answer.join('、') : ''
+  const figuresHtml = figures && figures.length > 0 ? renderFigure(figures, 'q__figs--answer') : ''
   // 有了图文片段就按原顺序排（公式 / 示意图插在原位），否则退回整段纯文本
   const analysisHtml = blocks && blocks.length > 0
     ? renderAnalysisBlocks(blocks)
@@ -170,9 +174,9 @@ function renderAnswerBlock(
       <div class="answer-block" id="${hintId}" hidden>
         <div class="answer-block__head">
           <span class="answer-block__label">参考答案</span>
-          <span class="answer-block__value">${escapeHtml(answerText)}</span>
+          ${answerText ? `<span class="answer-block__value">${escapeHtml(answerText)}</span>` : ''}
         </div>
-        <div class="answer-block__body">${analysisHtml}</div>
+        <div class="answer-block__body">${analysisHtml}${figuresHtml}</div>
       </div>`
 }
 
@@ -254,7 +258,7 @@ function renderQuestion(question: Question, no: number, paperId: string): string
       <p class="q__stem">${escapeHtml(question.stem ?? '')}</p>
       ${renderFigure(question.stemImages)}
       ${renderOptions(question.options ?? [], question.answer ?? [], question.type === 'multiple')}
-      ${renderAnswerBlock(hintId, question.answer ?? [], question.analysis, question.analysisBlocks)}
+      ${renderAnswerBlock(hintId, question.answer ?? [], question.analysis, question.analysisBlocks, question.answerFigures)}
     </article>`
 }
 

@@ -1,5 +1,5 @@
 /** 题目类型：单选 / 多选 / 判断（首版以单选为主，结构已兼容多选与判断） */
-export type QuestionType = 'single' | 'multiple' | 'judge'
+export type QuestionType = 'single' | 'multiple' | 'judge' | 'essay'
 
 export interface QuestionOption {
   /** 选项标号，如 A / B / C / D */
@@ -75,8 +75,10 @@ export interface Question {
   answer?: string[]
   /** 材料题的小问列表 */
   subs?: SubQuestion[]
-  /** 解析（独立题使用；材料题的解析写在小问里） */
+  /** 解析（独立题使用；材料题的解析写在小问里；申论题放参考答案全文） */
   analysis?: string
+  /** 参考答案的逻辑图 / 思维导图（申论题常用） */
+  answerFigures?: string[]
   /** 解析里的图片（公式 / 示意图），有则按片段渲染 */
   analysisBlocks?: AnalysisBlock[]
   /** 知识点，如「资料分析 · 基期量计算」 */
