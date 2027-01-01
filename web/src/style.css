@@ -285,7 +285,7 @@ a {
 }
 
 .sidebar {
-  width: 232px;
+  width: var(--nav-w, 232px);
   flex: none;
   position: sticky;
   top: 56px;
@@ -294,6 +294,41 @@ a {
   overflow-y: auto;
   padding: 28px 20px 40px 0;
   border-right: 1px solid var(--line);
+}
+
+/* 目录右侧的拖拽条：拖动可改宽度，双击回默认 */
+.nav-resizer {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 10px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: col-resize;
+  z-index: 3;
+}
+
+.nav-resizer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 4px;
+  width: 2px;
+  background: transparent;
+  border-radius: 2px;
+}
+
+.nav-resizer:hover::after,
+.nav-resizer.is-dragging::after {
+  background: var(--brand);
+}
+
+body.is-narrow-dragging {
+  user-select: none;
+  cursor: col-resize;
 }
 
 .sidebar__label {
@@ -981,6 +1016,10 @@ a {
     padding: 18px 0 14px;
     border-right: 0;
     border-bottom: 1px solid var(--line);
+  }
+
+  .nav-resizer {
+    display: none;
   }
 
   .sidebar__label {

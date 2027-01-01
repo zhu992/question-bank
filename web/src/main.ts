@@ -411,6 +411,7 @@ function renderSidebar(activeId: string): string {
     <aside class="sidebar" id="paper-nav">
       <p class="sidebar__label">题库目录</p>
       <nav class="nav" aria-label="试卷分类">${groups}</nav>
+      <button class="nav-resizer" type="button" data-nav-resizer aria-label="拖动调整目录宽度" title="拖动调整目录宽度"></button>
     </aside>`
 }
 
@@ -572,7 +573,72 @@ app.addEventListener('pointerdown', (event) => {
   dragStartX = event.clientX
   dragStartLeft = box.scrollLeft
   box.classList.add('is-dragging')
-  box.setPointerCapture(event.pointerId)
+  try {
+    box.setPointerCapture(event.pointerId)
+  } catch {
+    /* 合成事件或已释放的 pointerId 会报错，拖拽本身不依赖它 */
+  }
+})
+
+/* ---------- 左侧目录宽度可拖拽（记住宽度） ---------- */
+
+const NAV_W_KEY = 'qb:nav-w'
+const NAV_W_MIN = 200
+const NAV_W_MAX = 480
+const NAV_W_DEFAULT = 232
+
+function savedNavWidth(): number {
+  const raw = Number(localStorage.getItem(NAV_W_KEY))
+  return Number.isFinite(raw) && raw >= NAV_W_MIN ? Math.min(raw, NAV_W_MAX) : 0
+}
+
+function applyNavWidth(width: number): void {
+  if (width > 0) document.documentElement.style.setProperty('--nav-w', `${width}px`)
+  else document.documentElement.style.removeProperty('--nav-w')
+}
+
+applyNavWidth(savedNavWidth())
+
+let navDragging: HTMLElement | null = null
+app.addEventListener('pointerdown', (event) => {
+  const handle = (event.target as HTMLElement | null)?.closest<HTMLElement>('[data-nav-resizer]')
+  if (!handle || event.button !== 0) return
+  const sidebar = handle.closest<HTMLElement>('.sidebar')
+  if (!sidebar) return
+  event.preventDefault()
+  navDragging = handle
+  handle.classList.add('is-dragging')
+  try {
+    handle.setPointerCapture(event.pointerId)
+  } catch {
+    /* 合成事件或已释放的 pointerId 会报错，拖拽本身不依赖它 */
+  }
+  document.body.classList.add('is-narrow-dragging')
+})
+
+app.addEventListener('pointermove', (event) => {
+  if (!navDragging) return
+  const sidebar = navDragging.closest<HTMLElement>('.sidebar')
+  if (!sidebar) return
+  const width = Math.min(NAV_W_MAX, Math.max(NAV_W_MIN, event.clientX - sidebar.getBoundingClientRect().left))
+  applyNavWidth(width)
+})
+const endNavDrag = (): void => {
+  if (!navDragging) return
+  navDragging.classList.remove('is-dragging')
+  navDragging = null
+  document.body.classList.remove('is-narrow-dragging')
+  const width = Math.round(document.querySelector<HTMLElement>('.sidebar')?.getBoundingClientRect().width ?? 0)
+  if (width >= NAV_W_MIN) localStorage.setItem(NAV_W_KEY, String(width))
+}
+app.addEventListener('pointerup', endNavDrag)
+app.addEventListener('pointercancel', endNavDrag)
+// 双击把目录宽度恢复默认
+app.addEventListener('dblclick', (event) => {
+  const handle = (event.target as HTMLElement | null)?.closest<HTMLElement>('[data-nav-resizer]')
+  if (!handle) return
+  localStorage.setItem(NAV_W_KEY, String(NAV_W_DEFAULT))
+  applyNavWidth(NAV_W_DEFAULT)
 })
 app.addEventListener('pointermove', (event) => {
   if (!dragBox) return
