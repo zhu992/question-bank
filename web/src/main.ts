@@ -205,8 +205,12 @@ function renderOptions(
 /** 题目 / 材料配图：路径相对 public，拼上 vite base 才能在子路径下正常加载 */
 function renderFigure(images: string[] | undefined, variant = ''): string {
   if (!images || images.length === 0) return ''
+  // 每张图单独包一层，宽表/宽图超出容器时可以左右拖动看全（见 armFigureScroll）
   const list = images
-    .map((src) => `<img src="${BASE}${escapeHtml(src)}" alt="题目配图" loading="lazy">`)
+    .map(
+      (src) =>
+        `<div class="fig-block"><div class="fig-scroll"><img src="${BASE}${escapeHtml(src)}" alt="题目配图" loading="lazy"></div><span class="fig-hint">图表较宽，可左右拖动查看</span></div>`,
+    )
     .join('')
   return `<div class="q__figs${variant ? ' ' + variant : ''}">${list}</div>`
 }
@@ -535,6 +539,54 @@ const app: HTMLDivElement = root
 
 let activeId: string = readHashId() ?? papers[0]?.id ?? ''
 
+/**
+ * 宽图（资料分析统计表等）按原始像素摆放，容器可左右拖动；
+ * 比容器窄的图照旧等比缩放，不会平白出现滚动条。
+ */
+function armFigureScroll(): void {
+  app.querySelectorAll<HTMLElement>('.fig-block').forEach((block) => {
+    const box = block.querySelector<HTMLElement>('.fig-scroll')
+    const img = box?.querySelector<HTMLImageElement>('img')
+    if (!box || !img) return
+    const apply = (): void => {
+      if (!img.naturalWidth || !box.clientWidth) return
+      const wide = img.naturalWidth > box.clientWidth * 1.12
+      box.classList.toggle('is-wide', wide)
+      block.classList.toggle('is-scrollable', wide)
+      img.style.width = wide ? `${img.naturalWidth}px` : ''
+    }
+    if (img.complete) apply()
+    else img.addEventListener('load', apply, { once: true })
+  })
+}
+
+// 鼠标按住拖动横向滚动，触摸屏本身就是原生滑动
+let dragBox: HTMLElement | null = null
+let dragStartX = 0
+let dragStartLeft = 0
+app.addEventListener('pointerdown', (event) => {
+  const target = event.target as HTMLElement | null
+  const box = target?.closest<HTMLElement>('.fig-scroll.is-wide')
+  if (!box || event.button !== 0) return
+  dragBox = box
+  dragStartX = event.clientX
+  dragStartLeft = box.scrollLeft
+  box.classList.add('is-dragging')
+  box.setPointerCapture(event.pointerId)
+})
+app.addEventListener('pointermove', (event) => {
+  if (!dragBox) return
+  dragBox.scrollLeft = dragStartLeft - (event.clientX - dragStartX)
+})
+const endFigureDrag = (): void => {
+  dragBox?.classList.remove('is-dragging')
+  dragBox = null
+}
+app.addEventListener('pointerup', endFigureDrag)
+app.addEventListener('pointercancel', endFigureDrag)
+window.addEventListener('resize', () => armFigureScroll())
+
+
 function render(): void {
   const paper = getPaper(activeId) ?? papers[0]
   if (!paper) {
@@ -545,6 +597,7 @@ function render(): void {
   activeId = paper.id
   app.innerHTML = renderShell(paper)
   syncTopbar()
+  armFigureScroll()
 }
 
 function selectPaper(id: string): void {

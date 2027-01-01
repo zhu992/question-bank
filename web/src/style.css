@@ -1113,6 +1113,44 @@ a {
   width: 100%;
 }
 
+/* 宽图/统计表：超出容器时按原始像素显示，可左右拖动看全 */
+.fig-block {
+  width: 100%;
+}
+
+.fig-scroll {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+.fig-scroll.is-wide {
+  cursor: grab;
+  padding-bottom: 6px;
+}
+
+.fig-scroll.is-wide img {
+  max-width: none;
+  width: auto;
+}
+
+.fig-scroll.is-dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.fig-hint {
+  display: none;
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--muted, #8a8f98);
+}
+
+.fig-block.is-scrollable .fig-hint {
+  display: block;
+}
+
 /* 图形推理：四个选项都是图，排成一行 */
 .q__options--fig {
   display: grid;
