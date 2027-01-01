@@ -405,7 +405,11 @@ function renderSidebar(activeId: string): string {
 
       return `
         <section class="nav__group">
-          <p class="nav__title">${escapeHtml(subject.short)}<span>${escapeHtml(subject.label)}</span></p>
+          <p class="nav__title">${escapeHtml(subject.short)}${
+            subject.label && subject.label !== subject.short
+              ? `<span>${escapeHtml(subject.label)}</span>`
+              : ''
+          }</p>
           ${kindGroups}
         </section>`
     })
@@ -420,6 +424,68 @@ function renderSidebar(activeId: string): string {
 }
 
 /* ---------- 渲染：试卷 ---------- */
+
+/** 申论：左栏给定资料（材料1 / 材料2……），右栏题目（1题 / 2题……），像纸质卷一样左右对读 */
+function renderShenlunBody(paper: Paper): string {
+  const mats = paper.materials ?? []
+  const questions = paper.questions
+
+  const matTabs = mats
+    .map(
+      (mat, i) =>
+        `<button type="button" class="sl-tab${i === 0 ? ' is-active' : ''}" data-sl-mat="${i}">${escapeHtml(mat.title)}</button>`,
+    )
+    .join('')
+  const matPanes = mats
+    .map(
+      (mat, i) => `
+      <section class="sl-matpane" data-sl-matpane="${i}"${i === 0 ? '' : ' hidden'}>
+        <div class="q__material">${escapeHtml(mat.text)}</div>
+        ${renderFigure(mat.images)}
+      </section>`,
+    )
+    .join('')
+
+  const qTabs = questions
+    .map(
+      (_q, i) =>
+        `<button type="button" class="sl-tab${i === 0 ? ' is-active' : ''}" data-sl-q="${i}">${i + 1}题</button>`,
+    )
+    .join('')
+  const qPanes = questions
+    .map(
+      (question, i) => `
+      <section class="sl-qpane" data-sl-qpane="${i}" data-matrefs="${(question.materialRefs ?? [])
+        .map((ref) => ref - 1)
+        .join(',')}"${i === 0 ? '' : ' hidden'}>
+        ${renderQuestion(question, i + 1, paper.id)}
+      </section>`,
+    )
+    .join('')
+
+  return `
+    <div class="sl-layout">
+      <div class="sl-panel sl-panel--material">
+        <nav class="sl-tabs" aria-label="给定资料">${matTabs}</nav>
+        <div class="sl-body">${matPanes}</div>
+      </div>
+      <div class="sl-panel sl-panel--question">
+        <nav class="sl-tabs" aria-label="题目">${qTabs}</nav>
+        <div class="sl-body">${qPanes}</div>
+      </div>
+    </div>`
+}
+
+function activateShenlunMaterial(rawIndex: string | undefined): void {
+  if (!rawIndex) return
+  app.querySelectorAll<HTMLElement>('[data-sl-mat]').forEach((tab) => {
+    tab.classList.toggle('is-active', tab.dataset.slMat === rawIndex)
+  })
+  app.querySelectorAll<HTMLElement>('[data-sl-matpane]').forEach((pane) => {
+    pane.hidden = pane.dataset.slMatpane !== rawIndex
+  })
+  armFigureScroll()
+}
 
 function renderPaper(paper: Paper): string {
   const kindLabel = paper.kind === 'real' ? '真题' : '模考题'
@@ -437,6 +503,8 @@ function renderPaper(paper: Paper): string {
   const description = paper.description
     ? `<p class="paper__desc">${escapeHtml(paper.description)}</p>`
     : ''
+
+  const hasMaterials = (paper.materials?.length ?? 0) > 0
 
   // 题号按「小问也算一题」连续编号，和真实试卷一致
   let no = 0
@@ -459,8 +527,8 @@ function renderPaper(paper: Paper): string {
         <h1 class="paper__title">${escapeHtml(paper.title)}</h1>
         ${description}
       </header>
-      <div class="q-list">${blocks}</div>
-      <footer class="paper__foot">— 本卷结束 —</footer>
+      ${hasMaterials ? renderShenlunBody(paper) : `<div class="q-list">${blocks}</div>`}
+      ${hasMaterials ? '' : '<footer class="paper__foot">— 本卷结束 —</footer>'}
     </section>`
 }
 
@@ -771,6 +839,29 @@ document.addEventListener('click', (event: MouseEvent) => {
   if (homeLink) {
     event.preventDefault()
     if (papers[0]) selectPaper(papers[0].id)
+    return
+  }
+
+  // 申论：左栏材料 / 右栏题目标签切换
+  const slMat = target.closest<HTMLElement>('[data-sl-mat]')
+  if (slMat) {
+    activateShenlunMaterial(slMat.dataset.slMat)
+    return
+  }
+  const slQ = target.closest<HTMLElement>('[data-sl-q]')
+  if (slQ) {
+    const index = slQ.dataset.slQ
+    app.querySelectorAll<HTMLElement>('[data-sl-q]').forEach((tab) => {
+      tab.classList.toggle('is-active', tab === slQ)
+    })
+    app.querySelectorAll<HTMLElement>('[data-sl-qpane]').forEach((pane) => {
+      pane.hidden = pane.dataset.slQpane !== index
+    })
+    // 切题目时自动跳到它引用的第一篇材料，和粉笔一致
+    const pane = index === undefined ? null : app.querySelector<HTMLElement>(`[data-sl-qpane="${index}"]`)
+    const firstRef = (pane?.dataset.matrefs ?? '').split(',')[0]
+    if (firstRef) activateShenlunMaterial(firstRef)
+    armFigureScroll()
     return
   }
 

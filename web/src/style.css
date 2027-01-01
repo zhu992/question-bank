@@ -539,6 +539,89 @@ body.is-narrow-dragging {
   background: #fdf8ea;
 }
 
+/* 申论：左给定资料 / 右题目，两栏各自滚动 */
+
+.sl-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  margin-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.sl-panel {
+  min-width: 0;
+  padding-top: 4px;
+}
+
+.sl-panel--material {
+  position: sticky;
+  top: 56px;
+  max-height: calc(100vh - 56px);
+  overflow-y: auto;
+  padding-right: 28px;
+  border-right: 1px solid var(--line);
+}
+
+.sl-panel--question {
+  padding-left: 28px;
+}
+
+.sl-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  margin: 0 0 6px;
+  padding-top: 10px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.sl-tab {
+  margin-bottom: -1px;
+  padding: 10px 2px 12px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.sl-tab:hover {
+  color: var(--ink-strong);
+}
+
+.sl-tab.is-active {
+  color: var(--brand-strong);
+  border-bottom-color: var(--brand);
+  font-weight: 600;
+}
+
+.sl-body {
+  padding-top: 16px;
+}
+
+.sl-matpane .q__material {
+  margin: 0;
+  padding: 0;
+  border-left: 0;
+  border-radius: 0;
+  background: none;
+  font-size: 15px;
+  line-height: 2;
+  color: var(--ink-2);
+}
+
+.sl-qpane .q {
+  border-top: 0;
+  padding-top: 0;
+}
+
 /* 材料 */
 
 .q__material {
@@ -991,6 +1074,28 @@ body.is-narrow-dragging {
   .topbar__inner,
   .layout {
     padding: 0 16px;
+  }
+
+  .sl-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sl-panel--material {
+    position: static;
+    max-height: none;
+    overflow: visible;
+    padding-right: 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 20px;
+  }
+
+  .sl-panel--question {
+    padding-left: 0;
+  }
+
+  .sl-tabs {
+    position: static;
   }
 
   .group-material {

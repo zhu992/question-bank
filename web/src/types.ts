@@ -65,6 +65,8 @@ export interface Question {
   stemImages?: string[]
   /** 材料（资料分析给定资料等），没有则省略 */
   material?: string
+  /** 申论题引用的整卷材料序号（1 起，对应 paper.materials 的下标 +1） */
+  materialRefs?: number[]
   /** 材料配图（资料分析的材料表格常以图片给出） */
   materialImages?: string[]
   /** 材料里的数据表格（可选），与 material 一起显示在左栏 */
@@ -89,6 +91,16 @@ export interface Question {
   source?: string
 }
 
+/** 申论等整卷共用的一套给定资料 */
+export interface PaperMaterial {
+  /** 材料标题，如「材料1」 */
+  title: string
+  /** 材料正文 */
+  text: string
+  /** 材料配图 */
+  images?: string[]
+}
+
 export type PaperKind = 'real' | 'mock'
 
 export interface Paper {
@@ -106,6 +118,8 @@ export interface Paper {
   region?: string
   /** 试卷说明 */
   description?: string
+  /** 整卷共用的材料（申论按「材料1 / 材料2……」切换），行测无此字段 */
+  materials?: PaperMaterial[]
   questions: Question[]
 }
 
