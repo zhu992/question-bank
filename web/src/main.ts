@@ -156,6 +156,38 @@ function renderAnswerToggle(hintId: string): string {
 }
 
 /** 答案与解析的内联块，默认隐藏，由上方箭头按钮控制 */
+const ANALYSIS_HEAD = /^(参考答案(?:[一二三四五六七八九十]+|说明)|范文[一二三四五六七八九十]+(?:（[^）]{1,16}）)?)\s*[：:]?$/
+
+/** 把「参考答案一： / 参考答案二： / 范文三（杨天明）：」这类小标题拆成独立小节，长解析更好定位 */
+function renderAnalysisSections(analysis: string): string {
+  const lines = analysis.split('\n')
+  const sections: { head: string; body: string[] }[] = []
+  for (const line of lines) {
+    const trimmed = line.trim()
+    if (ANALYSIS_HEAD.test(trimmed)) {
+      sections.push({ head: trimmed.replace(/[：:]$/, ''), body: [] })
+      continue
+    }
+    if (sections.length === 0) sections.push({ head: '', body: [] })
+    sections[sections.length - 1].body.push(line)
+  }
+
+  const filled = sections.filter((section) => section.head || section.body.join('').trim())
+  const hasHead = filled.some((section) => section.head)
+  if (!hasHead) {
+    return `<p class="answer__analysis">${escapeHtml(analysis)}</p>`
+  }
+
+  return filled
+    .map((section) => {
+      const head = section.head ? `<h4 class="answer__sub">${escapeHtml(section.head)}</h4>` : ''
+      const body = section.body.join('\n').replace(/^\s*\n+/, '').trimEnd()
+      const text = body.trim() ? `<p class="answer__analysis">${escapeHtml(body)}</p>` : ''
+      return `<section class="answer__section">${head}${text}</section>`
+    })
+    .join('')
+}
+
 function renderAnswerBlock(
   hintId: string,
   answer: string[],
@@ -169,7 +201,7 @@ function renderAnswerBlock(
   // 有了图文片段就按原顺序排（公式 / 示意图插在原位），否则退回整段纯文本
   const analysisHtml = blocks && blocks.length > 0
     ? renderAnalysisBlocks(blocks)
-    : (analysis ? `<p class="answer__analysis">${escapeHtml(analysis)}</p>` : '')
+    : (analysis ? renderAnalysisSections(analysis) : '')
   return `
       <div class="answer-block" id="${hintId}" hidden>
         <div class="answer-block__head">

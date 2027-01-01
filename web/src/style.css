@@ -990,6 +990,20 @@ body.is-narrow-dragging {
   letter-spacing: 1px;
 }
 
+.answer__section + .answer__section {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px dashed var(--line);
+}
+
+.answer__sub {
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--brand-strong);
+}
+
 .answer-block__body {
   margin-top: 12px;
   padding-top: 12px;
